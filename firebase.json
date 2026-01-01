@@ -1,0 +1,28 @@
+{
+  "functions": {
+    "source": "firebase-functions"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "city-guide-mobile-application",
+          "appId": "1:851116198982:android:ba5a7fffa5751b0839ce47",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "city-guide-mobile-application",
+          "configurations": {
+            "android": "1:851116198982:android:ba5a7fffa5751b0839ce47",
+            "ios": "1:851116198982:ios:86f158b01eaf432739ce47",
+            "macos": "1:851116198982:ios:86f158b01eaf432739ce47",
+            "web": "1:851116198982:web:5d6d311123e28e2739ce47",
+            "windows": "1:851116198982:web:f8d7e1c4a36c43a039ce47"
+          }
+        }
+      }
+    }
+  }
+}

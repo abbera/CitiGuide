@@ -22,7 +22,8 @@ class AdminDashboardScreen extends StatefulWidget {
   State<AdminDashboardScreen> createState() => _AdminDashboardScreenState();
 }
 
-class _AdminDashboardScreenState extends State<AdminDashboardScreen> with TickerProviderStateMixin {
+class _AdminDashboardScreenState extends State<AdminDashboardScreen>
+    with TickerProviderStateMixin {
   String? _adminName;
   String? _adminProfileImageUrl;
   bool _isLoading = true;
@@ -45,12 +46,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
       vsync: this,
       duration: const Duration(seconds: 20),
     )..repeat();
-    
+
     _gradientController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
     )..repeat(reverse: true);
-    
+
     _loadAdminData();
     _loadStatistics();
   }
@@ -70,7 +71,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
             .collection(AppConstants.usersCollection)
             .doc(user.uid)
             .get();
-        
+
         if (userDoc.exists) {
           final userData = userDoc.data() as Map<String, dynamic>;
           setState(() {
@@ -103,19 +104,19 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
           .collection(AppConstants.usersCollection)
           .where('role', isEqualTo: 'user')
           .get();
-      
+
       final citiesSnapshot = await FirebaseService.firestore
           .collection(AppConstants.citiesCollection)
           .get();
-      
+
       final attractionsSnapshot = await FirebaseService.firestore
           .collection(AppConstants.attractionsCollection)
           .get();
-      
+
       final reviewsSnapshot = await FirebaseService.firestore
           .collection(AppConstants.reviewsCollection)
           .get();
-      
+
       final pendingReviewsSnapshot = await FirebaseService.firestore
           .collection(AppConstants.reviewsCollection)
           .where('approved', isEqualTo: false)
@@ -163,7 +164,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
   void _showLiveChatDialog() {
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 600;
-    
+
     showDialog(
       context: context,
       builder: (context) => Dialog(
@@ -179,10 +180,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                Colors.white,
-                AppTheme.veryLightBlue.withOpacity(0.3),
-              ],
+              colors: [Colors.white, AppTheme.veryLightBlue.withOpacity(0.3)],
             ),
           ),
           child: Column(
@@ -205,17 +203,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                 child: Row(
                   children: [
                     Container(
-                      padding: EdgeInsets.all(isMobile ? 8 : 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(
-                        Icons.chat_bubble_rounded,
-                        color: Colors.white,
-                        size: isMobile ? 20 : 24,
-                      ),
-                    )
+                          padding: EdgeInsets.all(isMobile ? 8 : 10),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            Icons.chat_bubble_rounded,
+                            color: Colors.white,
+                            size: isMobile ? 20 : 24,
+                          ),
+                        )
                         .animate()
                         .scale(
                           begin: const Offset(0.8, 0.8),
@@ -253,7 +251,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                 ),
               ),
               SizedBox(height: isMobile ? 12 : 16),
-              
+
               // Users List and Chat Area
               Expanded(
                 child: isMobile
@@ -300,18 +298,23 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Container(
-                                      padding: const EdgeInsets.all(24),
-                                      decoration: BoxDecoration(
-                                        color: AppTheme.primaryBlue.withOpacity(0.1),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(
-                                        Icons.chat_bubble_outline_rounded,
-                                        size: 80,
-                                        color: AppTheme.primaryBlue.withOpacity(0.6),
-                                      ),
-                                    )
-                                        .animate(onPlay: (controller) => controller.repeat(reverse: true))
+                                          padding: const EdgeInsets.all(24),
+                                          decoration: BoxDecoration(
+                                            color: AppTheme.primaryBlue
+                                                .withOpacity(0.1),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: Icon(
+                                            Icons.chat_bubble_outline_rounded,
+                                            size: 80,
+                                            color: AppTheme.primaryBlue
+                                                .withOpacity(0.6),
+                                          ),
+                                        )
+                                        .animate(
+                                          onPlay: (controller) =>
+                                              controller.repeat(reverse: true),
+                                        )
                                         .scale(
                                           begin: const Offset(0.95, 0.95),
                                           end: const Offset(1.05, 1.05),
@@ -320,19 +323,26 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                                         ),
                                     const SizedBox(height: 32),
                                     Text(
-                                      'Select a user to start chatting',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        color: Colors.grey[800],
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    )
+                                          'Select a user to start chatting',
+                                          style: TextStyle(
+                                            fontSize: 20,
+                                            color: Colors.grey[800],
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        )
                                         .animate()
                                         .fadeIn(duration: 600.ms, delay: 200.ms)
-                                        .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 200.ms),
+                                        .slideY(
+                                          begin: 0.2,
+                                          end: 0,
+                                          duration: 600.ms,
+                                          delay: 200.ms,
+                                        ),
                                     const SizedBox(height: 12),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 32),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 32,
+                                      ),
                                       child: Text(
                                         'Choose a user from the list to view and send messages',
                                         style: TextStyle(
@@ -341,9 +351,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                                         ),
                                         textAlign: TextAlign.center,
                                       ),
-                                    )
-                                        .animate()
-                                        .fadeIn(duration: 600.ms, delay: 400.ms),
+                                    ).animate().fadeIn(
+                                      duration: 600.ms,
+                                      delay: 400.ms,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -362,9 +373,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
   Widget _buildUsersList(bool isMobile, double screenWidth) {
     return Container(
       width: screenWidth,
-      decoration: BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: BoxDecoration(color: Colors.white),
       child: _buildUsersListContent(isMobile),
     );
   }
@@ -375,56 +384,51 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
         // Search Bar
         Padding(
           padding: EdgeInsets.all(isMobile ? 12 : 14),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.grey[50],
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.grey.withOpacity(0.2),
-                width: 1,
-              ),
-            ),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search users...',
-                hintStyle: TextStyle(
-                  color: Colors.grey[500],
-                  fontSize: isMobile ? 14 : 15,
-                ),
-                prefixIcon: Icon(
-                  Icons.search_rounded,
-                  color: Colors.grey[600],
-                  size: isMobile ? 20 : 22,
-                ),
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 14 : 16,
-                  vertical: isMobile ? 12 : 14,
-                ),
-              ),
-              style: TextStyle(fontSize: isMobile ? 14 : 15),
-            ),
-          )
-              .animate()
-              .fadeIn(duration: 400.ms)
-              .slideY(begin: -0.2, end: 0, duration: 500.ms),
+          child:
+              Container(
+                    decoration: BoxDecoration(
+                      color: Colors.grey[50],
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: Colors.grey.withOpacity(0.2),
+                        width: 1,
+                      ),
+                    ),
+                    child: TextField(
+                      decoration: InputDecoration(
+                        hintText: 'Search users...',
+                        hintStyle: TextStyle(
+                          color: Colors.grey[500],
+                          fontSize: isMobile ? 14 : 15,
+                        ),
+                        prefixIcon: Icon(
+                          Icons.search_rounded,
+                          color: Colors.grey[600],
+                          size: isMobile ? 20 : 22,
+                        ),
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: isMobile ? 14 : 16,
+                          vertical: isMobile ? 12 : 14,
+                        ),
+                      ),
+                      style: TextStyle(fontSize: isMobile ? 14 : 15),
+                    ),
+                  )
+                  .animate()
+                  .fadeIn(duration: 400.ms)
+                  .slideY(begin: -0.2, end: 0, duration: 500.ms),
         ),
-        Divider(
-          height: 1,
-          thickness: 1,
-          color: Colors.grey.withOpacity(0.1),
-        ),
+        Divider(height: 1, thickness: 1, color: Colors.grey.withOpacity(0.1)),
         Expanded(
           child: StreamBuilder<QuerySnapshot>(
             stream: ChatService.getAdminChatsStream(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(
-                  child: CircularProgressIndicator(
-                    color: AppTheme.primaryBlue,
-                  ),
+                  child: CircularProgressIndicator(color: AppTheme.primaryBlue),
                 );
               }
               if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
@@ -435,17 +439,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: AppTheme.primaryBlue.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.chat_bubble_outline_rounded,
-                            size: 56,
-                            color: AppTheme.primaryBlue.withOpacity(0.6),
-                          ),
-                        )
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: AppTheme.primaryBlue.withOpacity(0.1),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.chat_bubble_outline_rounded,
+                                size: 56,
+                                color: AppTheme.primaryBlue.withOpacity(0.6),
+                              ),
+                            )
                             .animate()
                             .scale(
                               begin: const Offset(0.8, 0.8),
@@ -455,16 +459,21 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                             .fadeIn(duration: 400.ms),
                         const SizedBox(height: 20),
                         Text(
-                          'No chats yet',
-                          style: TextStyle(
-                            color: Colors.grey[700],
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        )
+                              'No chats yet',
+                              style: TextStyle(
+                                color: Colors.grey[700],
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms, delay: 200.ms)
-                            .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 200.ms),
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 200.ms,
+                            ),
                         const SizedBox(height: 8),
                         Text(
                           'Start chatting with users',
@@ -472,9 +481,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                             color: Colors.grey[600],
                             fontSize: 14,
                           ),
-                        )
-                            .animate()
-                            .fadeIn(duration: 400.ms, delay: 300.ms),
+                        ).animate().fadeIn(duration: 400.ms, delay: 300.ms),
                       ],
                     ),
                   ),
@@ -502,13 +509,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                         return const SizedBox.shrink();
                       }
 
-                      final userData = userSnapshot.data!.data() as Map<String, dynamic>?;
+                      final userData =
+                          userSnapshot.data!.data() as Map<String, dynamic>?;
                       final userName = userData?['name'] ?? 'User';
                       final userEmail = userData?['email'] ?? '';
                       final isOnline = userData?['isOnline'] ?? false;
                       final lastSeen = userData?['lastSeen'] as Timestamp?;
                       final lastMessage = chatData['lastMessage'] ?? '';
-                      final lastMessageTime = chatData['lastMessageTime'] as Timestamp?;
+                      final lastMessageTime =
+                          chatData['lastMessageTime'] as Timestamp?;
                       final unreadCount = chatData['unreadCount'] ?? 0;
 
                       return _buildAnimatedChatListItem(
@@ -550,28 +559,28 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     final isMobile = screenWidth < 600;
     String getLastSeenText() {
       if (isOnline) return 'Online';
-      
+
       if (lastSeen == null) return 'Offline';
-      
+
       final now = DateTime.now();
       final seen = lastSeen.toDate();
       final difference = now.difference(seen);
-      
+
       if (difference.inMinutes < 1) return 'Just now';
       if (difference.inMinutes < 60) return '${difference.inMinutes}m ago';
       if (difference.inHours < 24) return '${difference.inHours}h ago';
       if (difference.inDays < 7) return '${difference.inDays}d ago';
-      
+
       return DateFormat('MMM dd').format(seen);
     }
-    
+
     String getLastMessageTimeText() {
       if (lastMessageTime == null) return '';
-      
+
       final now = DateTime.now();
       final messageTime = lastMessageTime.toDate();
       final difference = now.difference(messageTime);
-      
+
       if (difference.inDays == 0) {
         return DateFormat('h:mm a').format(messageTime);
       } else if (difference.inDays == 1) {
@@ -582,249 +591,268 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
         return DateFormat('MMM dd').format(messageTime);
       }
     }
-    
+
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: isMobile ? 8 : 10,
-        vertical: isMobile ? 5 : 6,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: Colors.grey.withOpacity(0.15),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+          margin: EdgeInsets.symmetric(
+            horizontal: isMobile ? 8 : 10,
+            vertical: isMobile ? 5 : 6,
           ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(14),
-          splashColor: AppTheme.primaryBlue.withOpacity(0.1),
-          highlightColor: AppTheme.primaryBlue.withOpacity(0.05),
-          child: Padding(
-            padding: EdgeInsets.all(isMobile ? 10 : 12),
-            child: Row(
-              children: [
-                // Profile Avatar with Online Status
-                Stack(
-                  clipBehavior: Clip.none,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.grey.withOpacity(0.15), width: 1),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.04),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(14),
+              splashColor: AppTheme.primaryBlue.withOpacity(0.1),
+              highlightColor: AppTheme.primaryBlue.withOpacity(0.05),
+              child: Padding(
+                padding: EdgeInsets.all(isMobile ? 10 : 12),
+                child: Row(
                   children: [
-                    Container(
-                      width: isMobile ? 50 : 56,
-                      height: isMobile ? 50 : 56,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            AppTheme.primaryBlue,
-                            AppTheme.primaryBlue.withOpacity(0.8),
-                          ],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppTheme.primaryBlue.withOpacity(0.25),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Center(
-                        child: Text(
-                          userName.isNotEmpty ? userName[0].toUpperCase() : 'U',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: isMobile ? 21 : 24,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ),
-                    ),
-                    // Online Status Indicator
-                    if (isOnline)
-                      Positioned(
-                        right: -1,
-                        bottom: -1,
-                        child: Container(
-                          width: isMobile ? 14 : 16,
-                          height: isMobile ? 14 : 16,
+                    // Profile Avatar with Online Status
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Container(
+                          width: isMobile ? 50 : 56,
+                          height: isMobile ? 50 : 56,
                           decoration: BoxDecoration(
-                            color: Colors.green,
                             shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.white,
-                              width: isMobile ? 2.5 : 3,
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                AppTheme.primaryBlue,
+                                AppTheme.primaryBlue.withOpacity(0.8),
+                              ],
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.green.withOpacity(0.5),
-                                blurRadius: 4,
-                                spreadRadius: 1,
+                                color: AppTheme.primaryBlue.withOpacity(0.25),
+                                blurRadius: 8,
+                                offset: const Offset(0, 3),
                               ),
                             ],
                           ),
-                        )
-                            .animate(onPlay: (controller) => controller.repeat(reverse: true))
-                            .scale(
-                              begin: const Offset(1, 1),
-                              end: const Offset(1.2, 1.2),
-                              duration: 1500.ms,
-                              curve: Curves.easeInOut,
+                          child: Center(
+                            child: Text(
+                              userName.isNotEmpty
+                                  ? userName[0].toUpperCase()
+                                  : 'U',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: isMobile ? 21 : 24,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.5,
+                              ),
                             ),
+                          ),
+                        ),
+                        // Online Status Indicator
+                        if (isOnline)
+                          Positioned(
+                            right: -1,
+                            bottom: -1,
+                            child:
+                                Container(
+                                      width: isMobile ? 14 : 16,
+                                      height: isMobile ? 14 : 16,
+                                      decoration: BoxDecoration(
+                                        color: Colors.green,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: Colors.white,
+                                          width: isMobile ? 2.5 : 3,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.green.withOpacity(
+                                              0.5,
+                                            ),
+                                            blurRadius: 4,
+                                            spreadRadius: 1,
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                    .animate(
+                                      onPlay: (controller) =>
+                                          controller.repeat(reverse: true),
+                                    )
+                                    .scale(
+                                      begin: const Offset(1, 1),
+                                      end: const Offset(1.2, 1.2),
+                                      duration: 1500.ms,
+                                      curve: Curves.easeInOut,
+                                    ),
+                          ),
+                      ],
+                    ),
+                    SizedBox(width: isMobile ? 10 : 12),
+                    // User Info
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          // Name and Time Row
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  userName,
+                                  style: TextStyle(
+                                    fontSize: isMobile ? 15 : 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black87,
+                                    letterSpacing: 0.2,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              if (lastMessageTime != null) ...[
+                                SizedBox(width: isMobile ? 6 : 8),
+                                Text(
+                                  getLastMessageTimeText(),
+                                  style: TextStyle(
+                                    fontSize: isMobile ? 11 : 12,
+                                    color: Colors.grey[600],
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ],
+                          ),
+                          SizedBox(height: isMobile ? 6 : 8),
+                          // Last Message and Unread Badge
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                flex: 1,
+                                child: Text(
+                                  lastMessage.isNotEmpty
+                                      ? lastMessage
+                                      : 'No messages yet',
+                                  style: TextStyle(
+                                    fontSize: isMobile ? 13 : 14,
+                                    color: Colors.grey[700],
+                                    height: 1.3,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              if (unreadCount > 0) ...[
+                                SizedBox(width: isMobile ? 6 : 8),
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: isMobile ? 6 : 7,
+                                    vertical: isMobile ? 2 : 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        AppTheme.primaryBlue,
+                                        AppTheme.primaryBlue.withOpacity(0.8),
+                                      ],
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: AppTheme.primaryBlue.withOpacity(
+                                          0.4,
+                                        ),
+                                        blurRadius: 4,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  constraints: const BoxConstraints(
+                                    minWidth: 20,
+                                  ),
+                                  child: Text(
+                                    unreadCount > 99 ? '99+' : '$unreadCount',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: isMobile ? 10 : 11,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          SizedBox(height: isMobile ? 6 : 7),
+                          // Online/Last Seen Status
+                          Row(
+                            children: [
+                              Container(
+                                width: isMobile ? 6 : 7,
+                                height: isMobile ? 6 : 7,
+                                decoration: BoxDecoration(
+                                  color: isOnline
+                                      ? Colors.green
+                                      : Colors.grey[400],
+                                  shape: BoxShape.circle,
+                                  boxShadow: isOnline
+                                      ? [
+                                          BoxShadow(
+                                            color: Colors.green.withOpacity(
+                                              0.3,
+                                            ),
+                                            blurRadius: 3,
+                                            spreadRadius: 0.5,
+                                          ),
+                                        ]
+                                      : null,
+                                ),
+                              ),
+                              SizedBox(width: isMobile ? 5 : 6),
+                              Flexible(
+                                child: Text(
+                                  getLastSeenText(),
+                                  style: TextStyle(
+                                    fontSize: isMobile ? 11 : 12,
+                                    color: isOnline
+                                        ? Colors.green[700]
+                                        : Colors.grey[600],
+                                    fontWeight: isOnline
+                                        ? FontWeight.w600
+                                        : FontWeight.normal,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
+                    ),
                   ],
                 ),
-                SizedBox(width: isMobile ? 10 : 12),
-                // User Info
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Name and Time Row
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Flexible(
-                            child: Text(
-                              userName,
-                              style: TextStyle(
-                                fontSize: isMobile ? 15 : 16,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
-                                letterSpacing: 0.2,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          if (lastMessageTime != null) ...[
-                            SizedBox(width: isMobile ? 6 : 8),
-                            Text(
-                              getLastMessageTimeText(),
-                              style: TextStyle(
-                                fontSize: isMobile ? 11 : 12,
-                                color: Colors.grey[600],
-                                fontWeight: FontWeight.w500,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ],
-                      ),
-                      SizedBox(height: isMobile ? 6 : 8),
-                      // Last Message and Unread Badge
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Flexible(
-                            flex: 1,
-                            child: Text(
-                              lastMessage.isNotEmpty ? lastMessage : 'No messages yet',
-                              style: TextStyle(
-                                fontSize: isMobile ? 13 : 14,
-                                color: Colors.grey[700],
-                                height: 1.3,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          if (unreadCount > 0) ...[
-                            SizedBox(width: isMobile ? 6 : 8),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: isMobile ? 6 : 7,
-                                vertical: isMobile ? 2 : 3,
-                              ),
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    AppTheme.primaryBlue,
-                                    AppTheme.primaryBlue.withOpacity(0.8),
-                                  ],
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppTheme.primaryBlue.withOpacity(0.4),
-                                    blurRadius: 4,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              constraints: const BoxConstraints(minWidth: 20),
-                              child: Text(
-                                unreadCount > 99 ? '99+' : '$unreadCount',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: isMobile ? 10 : 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      SizedBox(height: isMobile ? 6 : 7),
-                      // Online/Last Seen Status
-                      Row(
-                        children: [
-                          Container(
-                            width: isMobile ? 6 : 7,
-                            height: isMobile ? 6 : 7,
-                            decoration: BoxDecoration(
-                              color: isOnline ? Colors.green : Colors.grey[400],
-                              shape: BoxShape.circle,
-                              boxShadow: isOnline
-                                  ? [
-                                      BoxShadow(
-                                        color: Colors.green.withOpacity(0.3),
-                                        blurRadius: 3,
-                                        spreadRadius: 0.5,
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                          ),
-                          SizedBox(width: isMobile ? 5 : 6),
-                          Flexible(
-                            child: Text(
-                              getLastSeenText(),
-                              style: TextStyle(
-                                fontSize: isMobile ? 11 : 12,
-                                color: isOnline ? Colors.green[700] : Colors.grey[600],
-                                fontWeight: isOnline ? FontWeight.w600 : FontWeight.normal,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
-    )
+        )
         .animate()
         .fadeIn(duration: 300.ms, delay: (index * 50).ms)
         .slideX(begin: -0.1, end: 0, duration: 400.ms, delay: (index * 50).ms)
@@ -847,24 +875,26 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           child: LayoutBuilder(
             builder: (context, constraints) {
               final screenWidth = MediaQuery.of(context).size.width;
               final screenHeight = MediaQuery.of(context).size.height;
               final isMobile = screenWidth < 600;
               final isTablet = screenWidth >= 600 && screenWidth < 1024;
-              
-              final dialogWidth = isMobile 
-                  ? screenWidth * 0.95 
-                  : isTablet 
-                      ? 700.0 
-                      : 600.0;
-              final dialogHeight = isMobile 
-                  ? screenHeight * 0.85 
-                  : isTablet 
-                      ? 750.0 
-                      : 700.0;
+
+              final dialogWidth = isMobile
+                  ? screenWidth * 0.95
+                  : isTablet
+                  ? 700.0
+                  : 600.0;
+              final dialogHeight = isMobile
+                  ? screenHeight * 0.85
+                  : isTablet
+                  ? 750.0
+                  : 700.0;
 
               return Container(
                 width: dialogWidth,
@@ -876,336 +906,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                 padding: EdgeInsets.all(isMobile ? 16 : 24),
                 child: Column(
                   children: [
-                // Header
-                Container(
-                  padding: EdgeInsets.all(isMobile ? 12 : 16),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        AppTheme.primaryBlue,
-                        AppTheme.primaryBlue.withOpacity(0.8),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Icon(
-                          Icons.person_rounded,
-                          color: Colors.white,
-                          size: 24,
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              userName,
-                              style: TextStyle(
-                                fontSize: isMobile ? 17 : 19,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: BoxDecoration(
-                                    color: Colors.green[400],
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.green.withOpacity(0.5),
-                                        blurRadius: 4,
-                                        spreadRadius: 1,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  'Online',
-                                  style: TextStyle(
-                                    fontSize: isMobile ? 12 : 13,
-                                    color: Colors.white.withOpacity(0.9),
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.close_rounded, color: Colors.white),
-                        iconSize: isMobile ? 22 : 24,
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(
-                          minWidth: 36,
-                          minHeight: 36,
-                        ),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: isMobile ? 16 : 20),
-                
-                // Messages Area
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey[50],
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    padding: const EdgeInsets.all(16),
-                    child: StreamBuilder<QuerySnapshot>(
-                      stream: ChatService.getMessagesStream(chatId),
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState == ConnectionState.waiting) {
-                          return const Center(child: CircularProgressIndicator());
-                        }
-                        
-                        // Mark messages as read when chat opens (only once)
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          ChatService.markMessagesAsRead(chatId, adminId);
-                        });
-                        
-                        if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                          return Center(
-                            child: Text(
-                              'No messages yet. Start the conversation!',
-                              style: TextStyle(color: Colors.grey[600]),
-                            ),
-                          );
-                        }
-                        
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          if (scrollController.hasClients) {
-                            scrollController.animateTo(
-                              scrollController.position.maxScrollExtent,
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeOut,
-                            );
-                          }
-                        });
-                        
-                        return ListView.builder(
-                          controller: scrollController,
-                          itemCount: snapshot.data!.docs.length,
-                          itemBuilder: (context, index) {
-                            final messageDoc = snapshot.data!.docs[index];
-                            final messageData = messageDoc.data() as Map<String, dynamic>;
-                            final senderRole = messageData['senderRole'] ?? 'user';
-                            final isAdmin = senderRole == 'admin';
-                            final message = messageData['message'] ?? '';
-                            final senderName = messageData['senderName'] ?? '';
-                            final timestamp = messageData['timestamp'] as Timestamp?;
-                            final isRead = messageData['read'] ?? false;
-                            final messageType = messageData['messageType'] ?? 'text';
-                            final imageUrl = messageData['imageUrl'] as String?;
-                            final fileUrl = messageData['fileUrl'] as String?;
-                            final fileName = messageData['fileName'] as String?;
-                            final fileType = messageData['fileType'] as String?;
-                            
-                            // Responsive message width
-                            final screenWidth = MediaQuery.of(context).size.width;
-                            final isMobile = screenWidth < 600;
-                            final maxMessageWidth = isMobile ? screenWidth * 0.7 : 300.0;
-                            
-                            return Align(
-                              alignment: isAdmin ? Alignment.centerRight : Alignment.centerLeft,
-                              child: Container(
-                                margin: const EdgeInsets.only(bottom: 12),
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                                decoration: BoxDecoration(
-                                  color: isAdmin ? AppTheme.primaryBlue : Colors.white,
-                                  borderRadius: BorderRadius.circular(16),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.1),
-                                      blurRadius: 4,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                constraints: BoxConstraints(maxWidth: maxMessageWidth),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      senderName,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: isAdmin ? Colors.white70 : Colors.grey[600],
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    
-                                    // Image Message
-                                    if (messageType == 'image' && imageUrl != null)
-                                      _buildAdminImageMessage(imageUrl, isAdmin)
-                                    // Video Message
-                                    else if (messageType == 'video' && fileUrl != null)
-                                      _buildAdminVideoMessage(fileUrl, fileName ?? 'Video', isAdmin)
-                                    // File Message
-                                    else if (messageType == 'file' && fileUrl != null)
-                                      _buildAdminFileMessage(fileUrl, fileName ?? 'File', fileType ?? 'file', isAdmin)
-                                    // Text Message
-                                    else if (message.isNotEmpty)
-                                      Text(
-                                        message,
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          color: isAdmin ? Colors.white : Colors.black87,
-                                        ),
-                                      ),
-                                    const SizedBox(height: 4),
-                                    Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        if (timestamp != null)
-                                          Text(
-                                            _formatTime(timestamp.toDate()),
-                                            style: TextStyle(
-                                              fontSize: 10,
-                                              color: isAdmin ? Colors.white70 : Colors.grey[500],
-                                            ),
-                                          ),
-                                        if (isAdmin) ...[
-                                          const SizedBox(width: 4),
-                                          Icon(
-                                            Icons.done_all,
-                                            size: 14,
-                                            color: isRead ? Colors.white : Colors.white70,
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                SizedBox(height: isMobile ? 12 : 16),
-                
-                // Message Input
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    // Attachment Button
+                    // Header
                     Container(
-                      decoration: BoxDecoration(
-                        color: Colors.grey[100],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: IconButton(
-                        icon: Icon(
-                          Icons.attach_file_rounded,
-                          color: AppTheme.primaryBlue,
-                          size: isMobile ? 20 : 22,
-                        ),
-                        onPressed: isSending
-                            ? null
-                            : () => _showAdminAttachmentOptions(
-                                  context,
-                                  chatId,
-                                  adminId,
-                                  adminName,
-                                  messageController,
-                                  setDialogState,
-                                  isSending,
-                                ),
-                        tooltip: 'Attach file or image',
-                        padding: EdgeInsets.all(isMobile ? 8 : 10),
-                        constraints: const BoxConstraints(
-                          minWidth: 40,
-                          minHeight: 40,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: isMobile ? 8 : 10),
-                    Expanded(
-                      child: TextField(
-                        controller: messageController,
-                        decoration: InputDecoration(
-                          hintText: 'Type your message...',
-                          hintStyle: TextStyle(
-                            color: Colors.grey[500],
-                            fontSize: isMobile ? 14 : 15,
-                          ),
-                          filled: true,
-                          fillColor: Colors.grey[50],
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: Colors.grey[300]!),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: const BorderSide(color: AppTheme.primaryBlue, width: 2),
-                          ),
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: isMobile ? 14 : 16,
-                            vertical: isMobile ? 10 : 12,
-                          ),
-                        ),
-                        style: TextStyle(fontSize: isMobile ? 14 : 15),
-                        maxLines: null,
-                        textInputAction: TextInputAction.send,
-                        onSubmitted: (value) async {
-                          if (value.isNotEmpty && !isSending) {
-                            setDialogState(() {
-                              isSending = true;
-                            });
-                            try {
-                              await ChatService.sendMessage(
-                                chatId: chatId,
-                                senderId: adminId,
-                                senderName: adminName,
-                                senderRole: 'admin',
-                                message: value,
-                              );
-                              messageController.clear();
-                            } catch (e) {
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text('Error: ${e.toString()}')),
-                                );
-                              }
-                            }
-                            setDialogState(() {
-                              isSending = false;
-                            });
-                          }
-                        },
-                      ),
-                    ),
-                    SizedBox(width: isMobile ? 8 : 12),
-                    Container(
+                      padding: EdgeInsets.all(isMobile ? 12 : 16),
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
@@ -1214,69 +917,468 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                           ],
                         ),
                         borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppTheme.primaryBlue.withOpacity(0.3),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(
+                              Icons.person_rounded,
+                              color: Colors.white,
+                              size: 24,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  userName,
+                                  style: TextStyle(
+                                    fontSize: isMobile ? 17 : 19,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                    Container(
+                                      width: 8,
+                                      height: 8,
+                                      decoration: BoxDecoration(
+                                        color: Colors.green[400],
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.green.withOpacity(
+                                              0.5,
+                                            ),
+                                            blurRadius: 4,
+                                            spreadRadius: 1,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      'Online',
+                                      style: TextStyle(
+                                        fontSize: isMobile ? 12 : 13,
+                                        color: Colors.white.withOpacity(0.9),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(
+                              Icons.close_rounded,
+                              color: Colors.white,
+                            ),
+                            iconSize: isMobile ? 22 : 24,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(
+                              minWidth: 36,
+                              minHeight: 36,
+                            ),
+                            onPressed: () => Navigator.pop(context),
                           ),
                         ],
                       ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: IconButton(
-                          icon: isSending
-                              ? SizedBox(
-                                  width: isMobile ? 18 : 20,
-                                  height: isMobile ? 18 : 20,
-                                  child: const CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : Icon(
-                                  Icons.send_rounded,
-                                  color: Colors.white,
-                                  size: isMobile ? 20 : 22,
+                    ),
+                    SizedBox(height: isMobile ? 16 : 20),
+
+                    // Messages Area
+                    Expanded(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.grey[50],
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        padding: const EdgeInsets.all(16),
+                        child: StreamBuilder<QuerySnapshot>(
+                          stream: ChatService.getMessagesStream(chatId),
+                          builder: (context, snapshot) {
+                            if (snapshot.connectionState ==
+                                ConnectionState.waiting) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            }
+
+                            // Mark messages as read when chat opens (only once)
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              ChatService.markMessagesAsRead(chatId, adminId);
+                            });
+
+                            if (!snapshot.hasData ||
+                                snapshot.data!.docs.isEmpty) {
+                              return Center(
+                                child: Text(
+                                  'No messages yet. Start the conversation!',
+                                  style: TextStyle(color: Colors.grey[600]),
                                 ),
-                          padding: EdgeInsets.all(isMobile ? 8 : 10),
-                          constraints: const BoxConstraints(
-                            minWidth: 44,
-                            minHeight: 44,
-                          ),
-                          onPressed: isSending
-                              ? null
-                              : () async {
-                                if (messageController.text.isNotEmpty) {
-                                  setDialogState(() {
-                                    isSending = true;
-                                  });
-                                  try {
-                                    await ChatService.sendMessage(
-                                      chatId: chatId,
-                                      senderId: adminId,
-                                      senderName: adminName,
-                                      senderRole: 'admin',
-                                      message: messageController.text,
-                                    );
-                                    messageController.clear();
-                                  } catch (e) {
-                                    if (context.mounted) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text('Error: ${e.toString()}')),
-                                      );
-                                    }
-                                  }
-                                  setDialogState(() {
-                                    isSending = false;
-                                  });
-                                }
+                              );
+                            }
+
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (scrollController.hasClients) {
+                                scrollController.animateTo(
+                                  scrollController.position.maxScrollExtent,
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeOut,
+                                );
+                              }
+                            });
+
+                            return ListView.builder(
+                              controller: scrollController,
+                              itemCount: snapshot.data!.docs.length,
+                              itemBuilder: (context, index) {
+                                final messageDoc = snapshot.data!.docs[index];
+                                final messageData =
+                                    messageDoc.data() as Map<String, dynamic>;
+                                final senderRole =
+                                    messageData['senderRole'] ?? 'user';
+                                final isAdmin = senderRole == 'admin';
+                                final message = messageData['message'] ?? '';
+                                final senderName =
+                                    messageData['senderName'] ?? '';
+                                final timestamp =
+                                    messageData['timestamp'] as Timestamp?;
+                                final isRead = messageData['read'] ?? false;
+                                final messageType =
+                                    messageData['messageType'] ?? 'text';
+                                final imageUrl =
+                                    messageData['imageUrl'] as String?;
+                                final fileUrl =
+                                    messageData['fileUrl'] as String?;
+                                final fileName =
+                                    messageData['fileName'] as String?;
+                                final fileType =
+                                    messageData['fileType'] as String?;
+
+                                // Responsive message width
+                                final screenWidth = MediaQuery.of(
+                                  context,
+                                ).size.width;
+                                final isMobile = screenWidth < 600;
+                                final maxMessageWidth = isMobile
+                                    ? screenWidth * 0.7
+                                    : 300.0;
+
+                                return Align(
+                                  alignment: isAdmin
+                                      ? Alignment.centerRight
+                                      : Alignment.centerLeft,
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 12,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isAdmin
+                                          ? AppTheme.primaryBlue
+                                          : Colors.white,
+                                      borderRadius: BorderRadius.circular(16),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(
+                                            alpha: 0.1,
+                                          ),
+                                          blurRadius: 4,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    constraints: BoxConstraints(
+                                      maxWidth: maxMessageWidth,
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          senderName,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: isAdmin
+                                                ? Colors.white70
+                                                : Colors.grey[600],
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+
+                                        // Image Message
+                                        if (messageType == 'image' &&
+                                            imageUrl != null)
+                                          _buildAdminImageMessage(
+                                            imageUrl,
+                                            isAdmin,
+                                          )
+                                        // Video Message
+                                        else if (messageType == 'video' &&
+                                            fileUrl != null)
+                                          _buildAdminVideoMessage(
+                                            fileUrl,
+                                            fileName ?? 'Video',
+                                            isAdmin,
+                                          )
+                                        // File Message
+                                        else if (messageType == 'file' &&
+                                            fileUrl != null)
+                                          _buildAdminFileMessage(
+                                            fileUrl,
+                                            fileName ?? 'File',
+                                            fileType ?? 'file',
+                                            isAdmin,
+                                          )
+                                        // Text Message
+                                        else if (message.isNotEmpty)
+                                          Text(
+                                            message,
+                                            style: TextStyle(
+                                              fontSize: 15,
+                                              color: isAdmin
+                                                  ? Colors.white
+                                                  : Colors.black87,
+                                            ),
+                                          ),
+                                        const SizedBox(height: 4),
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            if (timestamp != null)
+                                              Text(
+                                                _formatTime(timestamp.toDate()),
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  color: isAdmin
+                                                      ? Colors.white70
+                                                      : Colors.grey[500],
+                                                ),
+                                              ),
+                                            if (isAdmin) ...[
+                                              const SizedBox(width: 4),
+                                              Icon(
+                                                Icons.done_all,
+                                                size: 14,
+                                                color: isRead
+                                                    ? Colors.white
+                                                    : Colors.white70,
+                                              ),
+                                            ],
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
                               },
+                            );
+                          },
                         ),
                       ),
                     ),
-                  ],
-                ),
+                    SizedBox(height: isMobile ? 12 : 16),
+
+                    // Message Input
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        // Attachment Button
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.grey[100],
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: IconButton(
+                            icon: Icon(
+                              Icons.attach_file_rounded,
+                              color: AppTheme.primaryBlue,
+                              size: isMobile ? 20 : 22,
+                            ),
+                            onPressed: isSending
+                                ? null
+                                : () => _showAdminAttachmentOptions(
+                                    context,
+                                    chatId,
+                                    adminId,
+                                    adminName,
+                                    messageController,
+                                    setDialogState,
+                                    isSending,
+                                  ),
+                            tooltip: 'Attach file or image',
+                            padding: EdgeInsets.all(isMobile ? 8 : 10),
+                            constraints: const BoxConstraints(
+                              minWidth: 40,
+                              minHeight: 40,
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: isMobile ? 8 : 10),
+                        Expanded(
+                          child: TextField(
+                            controller: messageController,
+                            decoration: InputDecoration(
+                              hintText: 'Type your message...',
+                              hintStyle: TextStyle(
+                                color: Colors.grey[500],
+                                fontSize: isMobile ? 14 : 15,
+                              ),
+                              filled: true,
+                              fillColor: Colors.grey[50],
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: BorderSide(
+                                  color: Colors.grey[300]!,
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: BorderSide(
+                                  color: Colors.grey[300]!,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: const BorderSide(
+                                  color: AppTheme.primaryBlue,
+                                  width: 2,
+                                ),
+                              ),
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: isMobile ? 14 : 16,
+                                vertical: isMobile ? 10 : 12,
+                              ),
+                            ),
+                            style: TextStyle(fontSize: isMobile ? 14 : 15),
+                            maxLines: null,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: (value) async {
+                              if (value.isNotEmpty && !isSending) {
+                                setDialogState(() {
+                                  isSending = true;
+                                });
+                                try {
+                                  await ChatService.sendMessage(
+                                    chatId: chatId,
+                                    senderId: adminId,
+                                    senderName: adminName,
+                                    senderRole: 'admin',
+                                    message: value,
+                                  );
+                                  messageController.clear();
+                                } catch (e) {
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text('Error: ${e.toString()}'),
+                                      ),
+                                    );
+                                  }
+                                }
+                                setDialogState(() {
+                                  isSending = false;
+                                });
+                              }
+                            },
+                          ),
+                        ),
+                        SizedBox(width: isMobile ? 8 : 12),
+                        Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                AppTheme.primaryBlue,
+                                AppTheme.primaryBlue.withOpacity(0.8),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppTheme.primaryBlue.withOpacity(0.3),
+                                blurRadius: 8,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Material(
+                            color: Colors.transparent,
+                            child: IconButton(
+                              icon: isSending
+                                  ? SizedBox(
+                                      width: isMobile ? 18 : 20,
+                                      height: isMobile ? 18 : 20,
+                                      child: const CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : Icon(
+                                      Icons.send_rounded,
+                                      color: Colors.white,
+                                      size: isMobile ? 20 : 22,
+                                    ),
+                              padding: EdgeInsets.all(isMobile ? 8 : 10),
+                              constraints: const BoxConstraints(
+                                minWidth: 44,
+                                minHeight: 44,
+                              ),
+                              onPressed: isSending
+                                  ? null
+                                  : () async {
+                                      if (messageController.text.isNotEmpty) {
+                                        setDialogState(() {
+                                          isSending = true;
+                                        });
+                                        try {
+                                          await ChatService.sendMessage(
+                                            chatId: chatId,
+                                            senderId: adminId,
+                                            senderName: adminName,
+                                            senderRole: 'admin',
+                                            message: messageController.text,
+                                          );
+                                          messageController.clear();
+                                        } catch (e) {
+                                          if (context.mounted) {
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
+                                              SnackBar(
+                                                content: Text(
+                                                  'Error: ${e.toString()}',
+                                                ),
+                                              ),
+                                            );
+                                          }
+                                        }
+                                        setDialogState(() {
+                                          isSending = false;
+                                        });
+                                      }
+                                    },
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               );
@@ -1661,7 +1763,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
       // Upload file to Cloudinary instead of Firebase Storage
       final fileBytes = await file.readAsBytes();
       final timestamp = DateTime.now().millisecondsSinceEpoch;
-      
+
       final fileUrl = await CloudinaryService().uploadFile(
         fileBytes: fileBytes,
         folder: 'chat_files',
@@ -1801,7 +1903,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
         final screenWidth = MediaQuery.of(context).size.width;
         final isMobile = screenWidth < 600;
         final imageSize = isMobile ? screenWidth * 0.6 : 250.0;
-        
+
         return ClipRRect(
           borderRadius: BorderRadius.circular(12),
           child: GestureDetector(
@@ -1823,7 +1925,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                     child: CircularProgressIndicator(
                       value: loadingProgress.expectedTotalBytes != null
                           ? loadingProgress.cumulativeBytesLoaded /
-                              loadingProgress.expectedTotalBytes!
+                                loadingProgress.expectedTotalBytes!
                           : null,
                     ),
                   ),
@@ -1853,14 +1955,18 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     );
   }
 
-  Widget _buildAdminVideoMessage(String videoUrl, String fileName, bool isAdmin) {
+  Widget _buildAdminVideoMessage(
+    String videoUrl,
+    String fileName,
+    bool isAdmin,
+  ) {
     // Responsive video size - need context
     return Builder(
       builder: (context) {
         final screenWidth = MediaQuery.of(context).size.width;
         final isMobile = screenWidth < 600;
         final videoWidth = isMobile ? screenWidth * 0.6 : 250.0;
-        
+
         return Container(
           width: videoWidth,
           constraints: const BoxConstraints(maxHeight: 300),
@@ -1891,10 +1997,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: Text(
                           fileName,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                          ),
+                          style: TextStyle(color: Colors.white, fontSize: 12),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -1912,12 +2015,19 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       // Open video URL - can use url_launcher or video_player
                       try {
                         if (await canLaunchUrl(Uri.parse(videoUrl))) {
-                          await launchUrl(Uri.parse(videoUrl), mode: LaunchMode.externalApplication);
+                          await launchUrl(
+                            Uri.parse(videoUrl),
+                            mode: LaunchMode.externalApplication,
+                          );
                         }
                       } catch (e) {
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Error opening video: ${e.toString()}')),
+                            SnackBar(
+                              content: Text(
+                                'Error opening video: ${e.toString()}',
+                              ),
+                            ),
                           );
                         }
                       }
@@ -1938,10 +2048,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     );
   }
 
-  Widget _buildAdminFileMessage(String fileUrl, String fileName, String fileType, bool isAdmin) {
+  Widget _buildAdminFileMessage(
+    String fileUrl,
+    String fileName,
+    String fileType,
+    bool isAdmin,
+  ) {
     IconData fileIcon;
     Color fileColor;
-    
+
     // Determine icon based on file type
     if (fileType.contains('pdf')) {
       fileIcon = Icons.picture_as_pdf;
@@ -1967,14 +2082,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isAdmin 
-              ? Colors.white.withOpacity(0.2)
-              : Colors.grey[100],
+          color: isAdmin ? Colors.white.withOpacity(0.2) : Colors.grey[100],
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isAdmin 
-                ? Colors.white.withOpacity(0.3)
-                : Colors.grey[300]!,
+            color: isAdmin ? Colors.white.withOpacity(0.3) : Colors.grey[300]!,
           ),
         ),
         child: Row(
@@ -2065,7 +2176,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
   bool _isMobile(double width) => width < 600;
   bool _isTablet(double width) => width >= 600 && width < 1024;
 
-  double _getFontSize(double width, {
+  double _getFontSize(
+    double width, {
     required double mobile,
     required double tablet,
     required double desktop,
@@ -2075,7 +2187,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     return desktop;
   }
 
-  double _getIconSize(double width, {
+  double _getIconSize(
+    double width, {
     required double mobile,
     required double tablet,
     required double desktop,
@@ -2085,7 +2198,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     return desktop;
   }
 
-  double _getPadding(double width, {
+  double _getPadding(
+    double width, {
     required double mobile,
     required double tablet,
     required double desktop,
@@ -2110,13 +2224,19 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
       ),
       body: _isLoading
           ? Center(
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primaryBlue),
-              ),
-            )
-              .animate()
-              .fadeIn(duration: 300.ms)
-              .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1), duration: 500.ms)
+                  child: CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      AppTheme.primaryBlue,
+                    ),
+                  ),
+                )
+                .animate()
+                .fadeIn(duration: 300.ms)
+                .scale(
+                  begin: const Offset(0.8, 0.8),
+                  end: const Offset(1, 1),
+                  duration: 500.ms,
+                )
           : Stack(
               children: [
                 // Animated Background
@@ -2131,7 +2251,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
   // Animated Background with floating particles
   Widget _buildAnimatedBackground(double screenWidth) {
     final screenHeight = MediaQuery.of(context).size.height;
-    
+
     return AnimatedBuilder(
       animation: _backgroundController,
       builder: (context, child) {
@@ -2168,38 +2288,44 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
               final offset = _backgroundController.value * 2 * 3.14159;
               final animationValue = (offset + (index * 0.5)) % (2 * 3.14159);
               final xOffset = (screenWidth * 0.2 * index) % screenWidth;
-              final yOffset = 100 + (index * 80) + (30 * (animationValue / (2 * 3.14159)));
-              
+              final yOffset =
+                  100 + (index * 80) + (30 * (animationValue / (2 * 3.14159)));
+
               return Positioned(
-                left: xOffset + (20 * (0.5 - (animationValue / (2 * 3.14159))).abs()),
+                left:
+                    xOffset +
+                    (20 * (0.5 - (animationValue / (2 * 3.14159))).abs()),
                 top: yOffset % (screenHeight + 200),
-                child: Container(
-                  width: 120 + (index * 20),
-                  height: 120 + (index * 20),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        AppTheme.primaryBlue.withValues(alpha: 0.08 - (index * 0.01)),
-                        AppTheme.primaryBlue.withValues(alpha: 0.0),
-                      ],
-                    ),
-                  ),
-                )
-                    .animate(onPlay: (controller) => controller.repeat())
-                    .scale(
-                      begin: const Offset(0.8, 0.8),
-                      end: const Offset(1.2, 1.2),
-                      duration: (3000 + index * 300).ms,
-                      curve: Curves.easeInOut,
-                    )
-                    .then()
-                    .scale(
-                      begin: const Offset(1.2, 1.2),
-                      end: const Offset(0.8, 0.8),
-                      duration: (3000 + index * 300).ms,
-                      curve: Curves.easeInOut,
-                    ),
+                child:
+                    Container(
+                          width: 120 + (index * 20),
+                          height: 120 + (index * 20),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: RadialGradient(
+                              colors: [
+                                AppTheme.primaryBlue.withValues(
+                                  alpha: 0.08 - (index * 0.01),
+                                ),
+                                AppTheme.primaryBlue.withValues(alpha: 0.0),
+                              ],
+                            ),
+                          ),
+                        )
+                        .animate(onPlay: (controller) => controller.repeat())
+                        .scale(
+                          begin: const Offset(0.8, 0.8),
+                          end: const Offset(1.2, 1.2),
+                          duration: (3000 + index * 300).ms,
+                          curve: Curves.easeInOut,
+                        )
+                        .then()
+                        .scale(
+                          begin: const Offset(1.2, 1.2),
+                          end: const Offset(0.8, 0.8),
+                          duration: (3000 + index * 300).ms,
+                          curve: Curves.easeInOut,
+                        ),
               );
             }),
           ],
@@ -2208,19 +2334,32 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     );
   }
 
-  Widget _buildDashboard(bool isTablet, double screenWidth, bool isMobile, bool isDesktop) {
+  Widget _buildDashboard(
+    bool isTablet,
+    double screenWidth,
+    bool isMobile,
+    bool isDesktop,
+  ) {
     return CustomScrollView(
       slivers: [
         // Enhanced App Bar
         SliverAppBar(
-          expandedHeight: isMobile ? 180.0 : isTablet ? 220.0 : 240.0,
+          expandedHeight: isMobile
+              ? 180.0
+              : isTablet
+              ? 220.0
+              : 240.0,
           floating: false,
           pinned: true,
           elevation: 0,
           backgroundColor: AppTheme.primaryBlue,
           leading: Builder(
             builder: (context) => IconButton(
-              icon: const Icon(Icons.menu_rounded, color: Colors.white, size: 28),
+              icon: const Icon(
+                Icons.menu_rounded,
+                color: Colors.white,
+                size: 28,
+              ),
               onPressed: () {
                 Scaffold.of(context).openDrawer();
               },
@@ -2239,7 +2378,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       colors: [
                         AppTheme.primaryBlue,
                         AppTheme.lightBlue,
-                        AppTheme.primaryBlue.withValues(alpha: 0.9 - (_gradientController.value * 0.1)),
+                        AppTheme.primaryBlue.withValues(
+                          alpha: 0.9 - (_gradientController.value * 0.1),
+                        ),
                         AppTheme.lightBlue.withValues(alpha: 0.8),
                       ],
                       stops: [
@@ -2256,139 +2397,209 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       Positioned(
                         top: -50 + (20 * _gradientController.value),
                         right: -50 + (15 * (1 - _gradientController.value)),
-                        child: Container(
-                          width: 200,
-                          height: 200,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              colors: [
-                                Colors.white.withValues(alpha: 0.15 - (_gradientController.value * 0.05)),
-                                Colors.white.withValues(alpha: 0.0),
-                              ],
-                            ),
-                          ),
-                        )
-                            .animate(onPlay: (controller) => controller.repeat())
-                            .scale(
-                              begin: const Offset(0.9, 0.9),
-                              end: const Offset(1.1, 1.1),
-                              duration: 4000.ms,
-                              curve: Curves.easeInOut,
-                            )
-                            .then()
-                            .scale(
-                              begin: const Offset(1.1, 1.1),
-                              end: const Offset(0.9, 0.9),
-                              duration: 4000.ms,
-                              curve: Curves.easeInOut,
-                            ),
+                        child:
+                            Container(
+                                  width: 200,
+                                  height: 200,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: RadialGradient(
+                                      colors: [
+                                        Colors.white.withValues(
+                                          alpha:
+                                              0.15 -
+                                              (_gradientController.value *
+                                                  0.05),
+                                        ),
+                                        Colors.white.withValues(alpha: 0.0),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                                .animate(
+                                  onPlay: (controller) => controller.repeat(),
+                                )
+                                .scale(
+                                  begin: const Offset(0.9, 0.9),
+                                  end: const Offset(1.1, 1.1),
+                                  duration: 4000.ms,
+                                  curve: Curves.easeInOut,
+                                )
+                                .then()
+                                .scale(
+                                  begin: const Offset(1.1, 1.1),
+                                  end: const Offset(0.9, 0.9),
+                                  duration: 4000.ms,
+                                  curve: Curves.easeInOut,
+                                ),
                       ),
                       Positioned(
                         bottom: -30 - (10 * _gradientController.value),
                         left: -30 + (10 * (1 - _gradientController.value)),
-                        child: Container(
-                          width: 150,
-                          height: 150,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              colors: [
-                                Colors.white.withValues(alpha: 0.12 - (_gradientController.value * 0.04)),
-                                Colors.white.withValues(alpha: 0.0),
-                              ],
-                            ),
-                          ),
-                        )
-                            .animate(onPlay: (controller) => controller.repeat())
-                            .scale(
-                              begin: const Offset(1.0, 1.0),
-                              end: const Offset(1.15, 1.15),
-                              duration: 3500.ms,
-                              curve: Curves.easeInOut,
-                            )
-                            .then()
-                            .scale(
-                              begin: const Offset(1.15, 1.15),
-                              end: const Offset(1.0, 1.0),
-                              duration: 3500.ms,
-                              curve: Curves.easeInOut,
-                            ),
+                        child:
+                            Container(
+                                  width: 150,
+                                  height: 150,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: RadialGradient(
+                                      colors: [
+                                        Colors.white.withValues(
+                                          alpha:
+                                              0.12 -
+                                              (_gradientController.value *
+                                                  0.04),
+                                        ),
+                                        Colors.white.withValues(alpha: 0.0),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                                .animate(
+                                  onPlay: (controller) => controller.repeat(),
+                                )
+                                .scale(
+                                  begin: const Offset(1.0, 1.0),
+                                  end: const Offset(1.15, 1.15),
+                                  duration: 3500.ms,
+                                  curve: Curves.easeInOut,
+                                )
+                                .then()
+                                .scale(
+                                  begin: const Offset(1.15, 1.15),
+                                  end: const Offset(1.0, 1.0),
+                                  duration: 3500.ms,
+                                  curve: Curves.easeInOut,
+                                ),
                       ),
                       // Content
                       Padding(
-                        padding: const EdgeInsets.only(left: 20, bottom: 20, right: 20),
+                        padding: const EdgeInsets.only(
+                          left: 20,
+                          bottom: 20,
+                          right: 20,
+                        ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.end,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                        Row(
-                          children: [
-                            Builder(
-                              builder: (context) {
-                                final screenWidth = MediaQuery.of(context).size.width;
-                                final iconSize = _getIconSize(screenWidth, mobile: 24, tablet: 26, desktop: 28);
-                                final iconPadding = _getPadding(screenWidth, mobile: 10, tablet: 11, desktop: 12);
-                                
-                                return Container(
-                                  padding: EdgeInsets.all(iconPadding),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(12),
+                            Row(
+                              children: [
+                                Builder(
+                                      builder: (context) {
+                                        final screenWidth = MediaQuery.of(
+                                          context,
+                                        ).size.width;
+                                        final iconSize = _getIconSize(
+                                          screenWidth,
+                                          mobile: 24,
+                                          tablet: 26,
+                                          desktop: 28,
+                                        );
+                                        final iconPadding = _getPadding(
+                                          screenWidth,
+                                          mobile: 10,
+                                          tablet: 11,
+                                          desktop: 12,
+                                        );
+
+                                        return Container(
+                                          padding: EdgeInsets.all(iconPadding),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.2,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            Icons.admin_panel_settings,
+                                            color: Colors.white,
+                                            size: iconSize,
+                                          ),
+                                        );
+                                      },
+                                    )
+                                    .animate()
+                                    .fadeIn(duration: 600.ms)
+                                    .scale(
+                                      begin: const Offset(0.8, 0.8),
+                                      end: const Offset(1, 1),
+                                      duration: 700.ms,
+                                    ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Builder(
+                                    builder: (context) {
+                                      final screenWidth = MediaQuery.of(
+                                        context,
+                                      ).size.width;
+                                      final welcomeFontSize = _getFontSize(
+                                        screenWidth,
+                                        mobile: 13,
+                                        tablet: 15,
+                                        desktop: 16,
+                                      );
+                                      final nameFontSize = _getFontSize(
+                                        screenWidth,
+                                        mobile: 22,
+                                        tablet: 25,
+                                        desktop: 28,
+                                      );
+
+                                      return Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                                'Welcome back,',
+                                                style: TextStyle(
+                                                  color: Colors.white
+                                                      .withValues(alpha: 0.9),
+                                                  fontSize: welcomeFontSize,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              )
+                                              .animate()
+                                              .fadeIn(
+                                                duration: 600.ms,
+                                                delay: 100.ms,
+                                              )
+                                              .slideX(
+                                                begin: -0.2,
+                                                end: 0,
+                                                duration: 700.ms,
+                                                delay: 100.ms,
+                                              ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                                _adminName ?? 'Admin',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: nameFontSize,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              )
+                                              .animate()
+                                              .fadeIn(
+                                                duration: 600.ms,
+                                                delay: 200.ms,
+                                              )
+                                              .slideX(
+                                                begin: -0.2,
+                                                end: 0,
+                                                duration: 700.ms,
+                                                delay: 200.ms,
+                                              ),
+                                        ],
+                                      );
+                                    },
                                   ),
-                                  child: Icon(
-                                    Icons.admin_panel_settings,
-                                    color: Colors.white,
-                                    size: iconSize,
-                                  ),
-                                );
-                              },
-                            )
-                                .animate()
-                                .fadeIn(duration: 600.ms)
-                                .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1), duration: 700.ms),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: Builder(
-                                builder: (context) {
-                                  final screenWidth = MediaQuery.of(context).size.width;
-                                  final welcomeFontSize = _getFontSize(screenWidth, mobile: 13, tablet: 15, desktop: 16);
-                                  final nameFontSize = _getFontSize(screenWidth, mobile: 22, tablet: 25, desktop: 28);
-                                  
-                                  return Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Welcome back,',
-                                        style: TextStyle(
-                                          color: Colors.white.withValues(alpha: 0.9),
-                                          fontSize: welcomeFontSize,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      )
-                                          .animate()
-                                          .fadeIn(duration: 600.ms, delay: 100.ms)
-                                          .slideX(begin: -0.2, end: 0, duration: 700.ms, delay: 100.ms),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        _adminName ?? 'Admin',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: nameFontSize,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      )
-                                          .animate()
-                                          .fadeIn(duration: 600.ms, delay: 200.ms)
-                                          .slideX(begin: -0.2, end: 0, duration: 700.ms, delay: 200.ms),
-                                    ],
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -2411,7 +2622,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                 icon: const Icon(Icons.notifications_outlined),
                 color: Colors.white,
                 onPressed: () {
-                  Navigator.pushNamed(context, AppRoutes.adminNotificationManagement);
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.adminNotificationManagement,
+                  );
                 },
               ),
             ),
@@ -2440,34 +2654,49 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                 Builder(
                   builder: (context) {
                     final screenWidth = MediaQuery.of(context).size.width;
-                    final titleFontSize = _getFontSize(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-                    final barHeight = _getPadding(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-                    
+                    final titleFontSize = _getFontSize(
+                      screenWidth,
+                      mobile: 20,
+                      tablet: 22,
+                      desktop: 24,
+                    );
+                    final barHeight = _getPadding(
+                      screenWidth,
+                      mobile: 20,
+                      tablet: 22,
+                      desktop: 24,
+                    );
+
                     return Row(
                       children: [
                         Container(
-                          width: 4,
-                          height: barHeight,
-                          decoration: BoxDecoration(
-                            color: AppTheme.primaryBlue,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        )
+                              width: 4,
+                              height: barHeight,
+                              decoration: BoxDecoration(
+                                color: AppTheme.primaryBlue,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms)
                             .scaleY(begin: 0, end: 1, duration: 500.ms),
                         const SizedBox(width: 12),
                         Text(
-                          'Overview',
-                          style: TextStyle(
-                            fontSize: titleFontSize,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black87,
-                          ),
-                        )
+                              'Overview',
+                              style: TextStyle(
+                                fontSize: titleFontSize,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms, delay: 100.ms)
-                            .slideX(begin: -0.1, end: 0, duration: 500.ms, delay: 100.ms),
+                            .slideX(
+                              begin: -0.1,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 100.ms,
+                            ),
                       ],
                     );
                   },
@@ -2478,64 +2707,124 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                   builder: (context, constraints) {
                     final cardWidth = constraints.maxWidth;
                     final isWide = cardWidth > 600;
-                    
+
                     if (isWide) {
                       return Row(
                         children: [
                           Expanded(
-                            child: _buildEnhancedStatCard(
-                              icon: Icons.people_rounded,
-                              title: 'Total Users',
-                              count: _totalUsers,
-                              subtitle: '$_activeUsers Active',
-                              color: Colors.blue,
-                              gradient: [Colors.blue.shade400, Colors.blue.shade600],
-                            ).animate()
-                                .fadeIn(duration: 400.ms, delay: 100.ms)
-                                .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 100.ms)
-                                .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 100.ms),
+                            child:
+                                _buildEnhancedStatCard(
+                                      icon: Icons.people_rounded,
+                                      title: 'Total Users',
+                                      count: _totalUsers,
+                                      subtitle: '$_activeUsers Active',
+                                      color: Colors.blue,
+                                      gradient: [
+                                        Colors.blue.shade400,
+                                        Colors.blue.shade600,
+                                      ],
+                                    )
+                                    .animate()
+                                    .fadeIn(duration: 400.ms, delay: 100.ms)
+                                    .slideX(
+                                      begin: -0.2,
+                                      end: 0,
+                                      duration: 500.ms,
+                                      delay: 100.ms,
+                                    )
+                                    .scale(
+                                      begin: const Offset(0.9, 0.9),
+                                      end: const Offset(1, 1),
+                                      duration: 500.ms,
+                                      delay: 100.ms,
+                                    ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
-                            child: _buildEnhancedStatCard(
-                              icon: Icons.location_city_rounded,
-                              title: 'Total Cities',
-                              count: _totalCities,
-                              subtitle: '$_activeCities Active',
-                              color: AppTheme.primaryBlue,
-                              gradient: [AppTheme.primaryBlue, const Color(0xFF1E5FCC)],
-                            ).animate()
-                                .fadeIn(duration: 400.ms, delay: 200.ms)
-                                .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 200.ms)
-                                .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 200.ms),
+                            child:
+                                _buildEnhancedStatCard(
+                                      icon: Icons.location_city_rounded,
+                                      title: 'Total Cities',
+                                      count: _totalCities,
+                                      subtitle: '$_activeCities Active',
+                                      color: AppTheme.primaryBlue,
+                                      gradient: [
+                                        AppTheme.primaryBlue,
+                                        const Color(0xFF1E5FCC),
+                                      ],
+                                    )
+                                    .animate()
+                                    .fadeIn(duration: 400.ms, delay: 200.ms)
+                                    .slideX(
+                                      begin: -0.2,
+                                      end: 0,
+                                      duration: 500.ms,
+                                      delay: 200.ms,
+                                    )
+                                    .scale(
+                                      begin: const Offset(0.9, 0.9),
+                                      end: const Offset(1, 1),
+                                      duration: 500.ms,
+                                      delay: 200.ms,
+                                    ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
-                            child: _buildEnhancedStatCard(
-                              icon: Icons.place_rounded,
-                              title: 'Attractions',
-                              count: _totalAttractions,
-                              subtitle: '$_activeAttractions Active',
-                              color: AppTheme.accentYellow,
-                              gradient: [AppTheme.accentYellow, Colors.orange.shade600],
-                            ).animate()
-                                .fadeIn(duration: 400.ms, delay: 300.ms)
-                                .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 300.ms)
-                                .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 300.ms),
+                            child:
+                                _buildEnhancedStatCard(
+                                      icon: Icons.place_rounded,
+                                      title: 'Attractions',
+                                      count: _totalAttractions,
+                                      subtitle: '$_activeAttractions Active',
+                                      color: AppTheme.accentYellow,
+                                      gradient: [
+                                        AppTheme.accentYellow,
+                                        Colors.orange.shade600,
+                                      ],
+                                    )
+                                    .animate()
+                                    .fadeIn(duration: 400.ms, delay: 300.ms)
+                                    .slideX(
+                                      begin: -0.2,
+                                      end: 0,
+                                      duration: 500.ms,
+                                      delay: 300.ms,
+                                    )
+                                    .scale(
+                                      begin: const Offset(0.9, 0.9),
+                                      end: const Offset(1, 1),
+                                      duration: 500.ms,
+                                      delay: 300.ms,
+                                    ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
-                            child: _buildEnhancedStatCard(
-                              icon: Icons.reviews_rounded,
-                              title: 'Reviews',
-                              count: _totalReviews,
-                              subtitle: '$_pendingReviews Pending',
-                              color: Colors.orange,
-                              gradient: [Colors.orange.shade400, Colors.orange.shade600],
-                            ).animate()
-                                .fadeIn(duration: 400.ms, delay: 400.ms)
-                                .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 400.ms)
-                                .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 400.ms),
+                            child:
+                                _buildEnhancedStatCard(
+                                      icon: Icons.reviews_rounded,
+                                      title: 'Reviews',
+                                      count: _totalReviews,
+                                      subtitle: '$_pendingReviews Pending',
+                                      color: Colors.orange,
+                                      gradient: [
+                                        Colors.orange.shade400,
+                                        Colors.orange.shade600,
+                                      ],
+                                    )
+                                    .animate()
+                                    .fadeIn(duration: 400.ms, delay: 400.ms)
+                                    .slideX(
+                                      begin: -0.2,
+                                      end: 0,
+                                      duration: 500.ms,
+                                      delay: 400.ms,
+                                    )
+                                    .scale(
+                                      begin: const Offset(0.9, 0.9),
+                                      end: const Offset(1, 1),
+                                      duration: 500.ms,
+                                      delay: 400.ms,
+                                    ),
                           ),
                         ],
                       );
@@ -2545,31 +2834,61 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                           Row(
                             children: [
                               Expanded(
-                                child: _buildEnhancedStatCard(
-                                  icon: Icons.people_rounded,
-                                  title: 'Users',
-                                  count: _totalUsers,
-                                  subtitle: '$_activeUsers Active',
-                                  color: Colors.blue,
-                                  gradient: [Colors.blue.shade400, Colors.blue.shade600],
-                                ).animate()
-                                    .fadeIn(duration: 400.ms, delay: 100.ms)
-                                    .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 100.ms)
-                                    .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 100.ms),
+                                child:
+                                    _buildEnhancedStatCard(
+                                          icon: Icons.people_rounded,
+                                          title: 'Users',
+                                          count: _totalUsers,
+                                          subtitle: '$_activeUsers Active',
+                                          color: Colors.blue,
+                                          gradient: [
+                                            Colors.blue.shade400,
+                                            Colors.blue.shade600,
+                                          ],
+                                        )
+                                        .animate()
+                                        .fadeIn(duration: 400.ms, delay: 100.ms)
+                                        .slideY(
+                                          begin: 0.2,
+                                          end: 0,
+                                          duration: 500.ms,
+                                          delay: 100.ms,
+                                        )
+                                        .scale(
+                                          begin: const Offset(0.9, 0.9),
+                                          end: const Offset(1, 1),
+                                          duration: 500.ms,
+                                          delay: 100.ms,
+                                        ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
-                                child: _buildEnhancedStatCard(
-                                  icon: Icons.location_city_rounded,
-                                  title: 'Cities',
-                                  count: _totalCities,
-                                  subtitle: '$_activeCities Active',
-                                  color: AppTheme.primaryBlue,
-                                  gradient: [AppTheme.primaryBlue, const Color(0xFF1E5FCC)],
-                                ).animate()
-                                    .fadeIn(duration: 400.ms, delay: 200.ms)
-                                    .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 200.ms)
-                                    .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 200.ms),
+                                child:
+                                    _buildEnhancedStatCard(
+                                          icon: Icons.location_city_rounded,
+                                          title: 'Cities',
+                                          count: _totalCities,
+                                          subtitle: '$_activeCities Active',
+                                          color: AppTheme.primaryBlue,
+                                          gradient: [
+                                            AppTheme.primaryBlue,
+                                            const Color(0xFF1E5FCC),
+                                          ],
+                                        )
+                                        .animate()
+                                        .fadeIn(duration: 400.ms, delay: 200.ms)
+                                        .slideY(
+                                          begin: 0.2,
+                                          end: 0,
+                                          duration: 500.ms,
+                                          delay: 200.ms,
+                                        )
+                                        .scale(
+                                          begin: const Offset(0.9, 0.9),
+                                          end: const Offset(1, 1),
+                                          duration: 500.ms,
+                                          delay: 200.ms,
+                                        ),
                               ),
                             ],
                           ),
@@ -2577,31 +2896,62 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                           Row(
                             children: [
                               Expanded(
-                                child: _buildEnhancedStatCard(
-                                  icon: Icons.place_rounded,
-                                  title: 'Attractions',
-                                  count: _totalAttractions,
-                                  subtitle: '$_activeAttractions Active',
-                                  color: AppTheme.accentYellow,
-                                  gradient: [AppTheme.accentYellow, Colors.orange.shade600],
-                                ).animate()
-                                    .fadeIn(duration: 400.ms, delay: 300.ms)
-                                    .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 300.ms)
-                                    .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 300.ms),
+                                child:
+                                    _buildEnhancedStatCard(
+                                          icon: Icons.place_rounded,
+                                          title: 'Attractions',
+                                          count: _totalAttractions,
+                                          subtitle:
+                                              '$_activeAttractions Active',
+                                          color: AppTheme.accentYellow,
+                                          gradient: [
+                                            AppTheme.accentYellow,
+                                            Colors.orange.shade600,
+                                          ],
+                                        )
+                                        .animate()
+                                        .fadeIn(duration: 400.ms, delay: 300.ms)
+                                        .slideY(
+                                          begin: 0.2,
+                                          end: 0,
+                                          duration: 500.ms,
+                                          delay: 300.ms,
+                                        )
+                                        .scale(
+                                          begin: const Offset(0.9, 0.9),
+                                          end: const Offset(1, 1),
+                                          duration: 500.ms,
+                                          delay: 300.ms,
+                                        ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
-                                child: _buildEnhancedStatCard(
-                                  icon: Icons.reviews_rounded,
-                                  title: 'Reviews',
-                                  count: _totalReviews,
-                                  subtitle: '$_pendingReviews Pending',
-                                  color: Colors.orange,
-                                  gradient: [Colors.orange.shade400, Colors.orange.shade600],
-                                ).animate()
-                                    .fadeIn(duration: 400.ms, delay: 400.ms)
-                                    .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 400.ms)
-                                    .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 400.ms),
+                                child:
+                                    _buildEnhancedStatCard(
+                                          icon: Icons.reviews_rounded,
+                                          title: 'Reviews',
+                                          count: _totalReviews,
+                                          subtitle: '$_pendingReviews Pending',
+                                          color: Colors.orange,
+                                          gradient: [
+                                            Colors.orange.shade400,
+                                            Colors.orange.shade600,
+                                          ],
+                                        )
+                                        .animate()
+                                        .fadeIn(duration: 400.ms, delay: 400.ms)
+                                        .slideY(
+                                          begin: 0.2,
+                                          end: 0,
+                                          duration: 500.ms,
+                                          delay: 400.ms,
+                                        )
+                                        .scale(
+                                          begin: const Offset(0.9, 0.9),
+                                          end: const Offset(1, 1),
+                                          duration: 500.ms,
+                                          delay: 400.ms,
+                                        ),
                               ),
                             ],
                           ),
@@ -2625,34 +2975,49 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                 Builder(
                   builder: (context) {
                     final screenWidth = MediaQuery.of(context).size.width;
-                    final titleFontSize = _getFontSize(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-                    final barHeight = _getPadding(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-                    
+                    final titleFontSize = _getFontSize(
+                      screenWidth,
+                      mobile: 20,
+                      tablet: 22,
+                      desktop: 24,
+                    );
+                    final barHeight = _getPadding(
+                      screenWidth,
+                      mobile: 20,
+                      tablet: 22,
+                      desktop: 24,
+                    );
+
                     return Row(
                       children: [
                         Container(
-                          width: 4,
-                          height: barHeight,
-                          decoration: BoxDecoration(
-                            color: AppTheme.primaryBlue,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        )
+                              width: 4,
+                              height: barHeight,
+                              decoration: BoxDecoration(
+                                color: AppTheme.primaryBlue,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms)
                             .scaleY(begin: 0, end: 1, duration: 500.ms),
                         const SizedBox(width: 12),
                         Text(
-                          'Quick Actions',
-                          style: TextStyle(
-                            fontSize: titleFontSize,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black87,
-                          ),
-                        )
+                              'Quick Actions',
+                              style: TextStyle(
+                                fontSize: titleFontSize,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms, delay: 100.ms)
-                            .slideX(begin: -0.1, end: 0, duration: 500.ms, delay: 100.ms),
+                            .slideX(
+                              begin: -0.1,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 100.ms,
+                            ),
                       ],
                     );
                   },
@@ -2663,7 +3028,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                     final screenWidth = MediaQuery.of(context).size.width;
                     final isMobile = screenWidth < 600;
                     final isTablet = screenWidth >= 600 && screenWidth < 1024;
-                    
+
                     // Responsive grid columns
                     int crossAxisCount;
                     if (isMobile) {
@@ -2673,19 +3038,25 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                     } else {
                       crossAxisCount = 4;
                     }
-                    
+
                     // Calculate responsive aspect ratio - adjusted to prevent overflow
                     double aspectRatio;
                     if (isMobile) {
-                      aspectRatio = 1.8; // More horizontal space for mobile to prevent overflow
+                      aspectRatio =
+                          1.8; // More horizontal space for mobile to prevent overflow
                     } else if (isTablet) {
                       aspectRatio = 1.75; // More horizontal space for tablet
                     } else {
                       aspectRatio = 1.7; // More horizontal space for desktop
                     }
-                    
-                    final spacing = _getPadding(screenWidth, mobile: 4, tablet: 6, desktop: 8);
-                    
+
+                    final spacing = _getPadding(
+                      screenWidth,
+                      mobile: 4,
+                      tablet: 6,
+                      desktop: 8,
+                    );
+
                     return GridView.count(
                       crossAxisCount: crossAxisCount,
                       shrinkWrap: true,
@@ -2694,94 +3065,230 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       crossAxisSpacing: spacing,
                       childAspectRatio: aspectRatio,
                       children: [
-                    _buildEnhancedActionCard(
-                      icon: Icons.add_location_alt_rounded,
-                      title: 'Add City',
-                      subtitle: 'Create new city',
-                      color: AppTheme.primaryBlue,
-                      gradient: [AppTheme.primaryBlue, const Color(0xFF1E5FCC)],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminCityManagement),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 500.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 500.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 500.ms),
-                    _buildEnhancedActionCard(
-                      icon: Icons.add_business_rounded,
-                      title: 'Add Attraction',
-                      subtitle: 'Create new attraction',
-                      color: AppTheme.accentYellow,
-                      gradient: [AppTheme.accentYellow, Colors.orange.shade600],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminAttractionManagement),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 600.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 600.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 600.ms),
-                    _buildEnhancedActionCard(
-                      icon: Icons.location_city_rounded,
-                      title: 'Manage Cities',
-                      subtitle: 'View and edit cities',
-                      color: Colors.green,
-                      gradient: [Colors.green.shade400, Colors.green.shade600],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminCityManagement),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 700.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 700.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 700.ms),
-                    _buildEnhancedActionCard(
-                      icon: Icons.place_rounded,
-                      title: 'Manage Attractions',
-                      subtitle: 'View and edit attractions',
-                      color: Colors.purple,
-                      gradient: [Colors.purple.shade400, Colors.purple.shade600],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminAttractionManagement),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 800.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 800.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 800.ms),
-                    _buildEnhancedActionCard(
-                      icon: Icons.reviews_rounded,
-                      title: 'Review Moderation',
-                      subtitle: 'Approve or remove reviews',
-                      color: Colors.orange,
-                      gradient: [Colors.orange.shade400, Colors.orange.shade600],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminReviewManagement),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 900.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 900.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 900.ms),
-                    _buildEnhancedActionCard(
-                      icon: Icons.notifications_active_rounded,
-                      title: 'Notifications',
-                      subtitle: 'Send notifications',
-                      color: Colors.pink,
-                      gradient: [Colors.pink.shade400, Colors.pink.shade600],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminNotificationManagement),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 1000.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 1000.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 1000.ms),
-                    _buildEnhancedActionCard(
-                      icon: Icons.people_outline_rounded,
-                      title: 'User Management',
-                      subtitle: 'Manage users',
-                      color: Colors.indigo,
-                      gradient: [Colors.indigo.shade400, Colors.indigo.shade600],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminUserManagement),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 1100.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 1100.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 1100.ms),
-                    _buildEnhancedActionCard(
-                      icon: Icons.analytics_rounded,
-                      title: 'Reports',
-                      subtitle: 'View analytics',
-                      color: Colors.teal,
-                      gradient: [Colors.teal.shade400, Colors.teal.shade600],
-                      onTap: () => Navigator.pushNamed(context, AppRoutes.adminReports),
-                    ).animate()
-                        .fadeIn(duration: 400.ms, delay: 1200.ms)
-                        .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 1200.ms)
-                        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 500.ms, delay: 1200.ms),
+                        _buildEnhancedActionCard(
+                              icon: Icons.add_location_alt_rounded,
+                              title: 'Add City',
+                              subtitle: 'Create new city',
+                              color: AppTheme.primaryBlue,
+                              gradient: [
+                                AppTheme.primaryBlue,
+                                const Color(0xFF1E5FCC),
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminCityManagement,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 500.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 500.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 500.ms,
+                            ),
+                        _buildEnhancedActionCard(
+                              icon: Icons.add_business_rounded,
+                              title: 'Add Attraction',
+                              subtitle: 'Create new attraction',
+                              color: AppTheme.accentYellow,
+                              gradient: [
+                                AppTheme.accentYellow,
+                                Colors.orange.shade600,
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminAttractionManagement,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 600.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 600.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 600.ms,
+                            ),
+                        _buildEnhancedActionCard(
+                              icon: Icons.location_city_rounded,
+                              title: 'Manage Cities',
+                              subtitle: 'View and edit cities',
+                              color: Colors.green,
+                              gradient: [
+                                Colors.green.shade400,
+                                Colors.green.shade600,
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminCityManagement,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 700.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 700.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 700.ms,
+                            ),
+                        _buildEnhancedActionCard(
+                              icon: Icons.place_rounded,
+                              title: 'Manage Attractions',
+                              subtitle: 'View and edit attractions',
+                              color: Colors.purple,
+                              gradient: [
+                                Colors.purple.shade400,
+                                Colors.purple.shade600,
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminAttractionManagement,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 800.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 800.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 800.ms,
+                            ),
+                        _buildEnhancedActionCard(
+                              icon: Icons.reviews_rounded,
+                              title: 'Review Moderation',
+                              subtitle: 'Approve or remove reviews',
+                              color: Colors.orange,
+                              gradient: [
+                                Colors.orange.shade400,
+                                Colors.orange.shade600,
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminReviewManagement,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 900.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 900.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 900.ms,
+                            ),
+                        _buildEnhancedActionCard(
+                              icon: Icons.notifications_active_rounded,
+                              title: 'Notifications',
+                              subtitle: 'Send notifications',
+                              color: Colors.pink,
+                              gradient: [
+                                Colors.pink.shade400,
+                                Colors.pink.shade600,
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminNotificationManagement,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 1000.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 1000.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 1000.ms,
+                            ),
+                        _buildEnhancedActionCard(
+                              icon: Icons.people_outline_rounded,
+                              title: 'User Management',
+                              subtitle: 'Manage users',
+                              color: Colors.indigo,
+                              gradient: [
+                                Colors.indigo.shade400,
+                                Colors.indigo.shade600,
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminUserManagement,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 1100.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 1100.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 1100.ms,
+                            ),
+                        _buildEnhancedActionCard(
+                              icon: Icons.analytics_rounded,
+                              title: 'Reports',
+                              subtitle: 'View analytics',
+                              color: Colors.teal,
+                              gradient: [
+                                Colors.teal.shade400,
+                                Colors.teal.shade600,
+                              ],
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                AppRoutes.adminReports,
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(duration: 400.ms, delay: 1200.ms)
+                            .slideY(
+                              begin: 0.2,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 1200.ms,
+                            )
+                            .scale(
+                              begin: const Offset(0.9, 0.9),
+                              end: const Offset(1, 1),
+                              duration: 500.ms,
+                              delay: 1200.ms,
+                            ),
                       ],
                     );
                   },
@@ -2803,65 +3310,98 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                 Builder(
                   builder: (context) {
                     final screenWidth = MediaQuery.of(context).size.width;
-                    final titleFontSize = _getFontSize(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-                    final barHeight = _getPadding(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-                    
+                    final titleFontSize = _getFontSize(
+                      screenWidth,
+                      mobile: 20,
+                      tablet: 22,
+                      desktop: 24,
+                    );
+                    final barHeight = _getPadding(
+                      screenWidth,
+                      mobile: 20,
+                      tablet: 22,
+                      desktop: 24,
+                    );
+
                     return Row(
                       children: [
                         Container(
-                          width: 4,
-                          height: barHeight,
-                          decoration: BoxDecoration(
-                            color: AppTheme.primaryBlue,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        )
+                              width: 4,
+                              height: barHeight,
+                              decoration: BoxDecoration(
+                                color: AppTheme.primaryBlue,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms)
                             .scaleY(begin: 0, end: 1, duration: 500.ms),
                         const SizedBox(width: 12),
                         Text(
-                          'Recent Activity',
-                          style: TextStyle(
-                            fontSize: titleFontSize,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black87,
-                          ),
-                        )
+                              'Recent Activity',
+                              style: TextStyle(
+                                fontSize: titleFontSize,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms, delay: 100.ms)
-                            .slideX(begin: -0.1, end: 0, duration: 500.ms, delay: 100.ms),
+                            .slideX(
+                              begin: -0.1,
+                              end: 0,
+                              duration: 500.ms,
+                              delay: 100.ms,
+                            ),
                       ],
                     );
                   },
                 ),
                 const SizedBox(height: 20),
                 _buildEnhancedActivityCard(
-                  icon: Icons.add_circle_rounded,
-                  title: 'New City Added',
-                  subtitle: '2 hours ago',
-                  color: Colors.green,
-                ).animate()
+                      icon: Icons.add_circle_rounded,
+                      title: 'New City Added',
+                      subtitle: '2 hours ago',
+                      color: Colors.green,
+                    )
+                    .animate()
                     .fadeIn(duration: 400.ms, delay: 1300.ms)
-                    .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 1300.ms),
+                    .slideX(
+                      begin: -0.2,
+                      end: 0,
+                      duration: 500.ms,
+                      delay: 1300.ms,
+                    ),
                 const SizedBox(height: 12),
                 _buildEnhancedActivityCard(
-                  icon: Icons.edit_rounded,
-                  title: 'Attraction Updated',
-                  subtitle: '5 hours ago',
-                  color: AppTheme.primaryBlue,
-                ).animate()
+                      icon: Icons.edit_rounded,
+                      title: 'Attraction Updated',
+                      subtitle: '5 hours ago',
+                      color: AppTheme.primaryBlue,
+                    )
+                    .animate()
                     .fadeIn(duration: 400.ms, delay: 1400.ms)
-                    .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 1400.ms),
+                    .slideX(
+                      begin: -0.2,
+                      end: 0,
+                      duration: 500.ms,
+                      delay: 1400.ms,
+                    ),
                 const SizedBox(height: 12),
                 _buildEnhancedActivityCard(
-                  icon: Icons.reviews_rounded,
-                  title: 'Review Approved',
-                  subtitle: '1 day ago',
-                  color: AppTheme.accentYellow,
-                ).animate()
+                      icon: Icons.reviews_rounded,
+                      title: 'Review Approved',
+                      subtitle: '1 day ago',
+                      color: AppTheme.accentYellow,
+                    )
+                    .animate()
                     .fadeIn(duration: 400.ms, delay: 1500.ms)
-                    .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 1500.ms),
+                    .slideX(
+                      begin: -0.2,
+                      end: 0,
+                      duration: 500.ms,
+                      delay: 1500.ms,
+                    ),
               ],
             ),
           ),
@@ -2883,18 +3423,53 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     return Builder(
       builder: (context) {
         final screenWidth = MediaQuery.of(context).size.width;
-        final iconSize = _getIconSize(screenWidth, mobile: 20, tablet: 24, desktop: 28);
-        final iconPadding = _getPadding(screenWidth, mobile: 8, tablet: 10, desktop: 12);
-        final cardPadding = _getPadding(screenWidth, mobile: 14, tablet: 16, desktop: 18);
-        final countFontSize = _getFontSize(screenWidth, mobile: 24, tablet: 28, desktop: 32);
-        final titleFontSize = _getFontSize(screenWidth, mobile: 11, tablet: 12, desktop: 13);
-        final subtitleFontSize = _getFontSize(screenWidth, mobile: 10, tablet: 10.5, desktop: 11);
-        final spacing = _getPadding(screenWidth, mobile: 10, tablet: 12, desktop: 14);
-        
+        final iconSize = _getIconSize(
+          screenWidth,
+          mobile: 20,
+          tablet: 24,
+          desktop: 28,
+        );
+        final iconPadding = _getPadding(
+          screenWidth,
+          mobile: 8,
+          tablet: 10,
+          desktop: 12,
+        );
+        final cardPadding = _getPadding(
+          screenWidth,
+          mobile: 14,
+          tablet: 16,
+          desktop: 18,
+        );
+        final countFontSize = _getFontSize(
+          screenWidth,
+          mobile: 24,
+          tablet: 28,
+          desktop: 32,
+        );
+        final titleFontSize = _getFontSize(
+          screenWidth,
+          mobile: 11,
+          tablet: 12,
+          desktop: 13,
+        );
+        final subtitleFontSize = _getFontSize(
+          screenWidth,
+          mobile: 10,
+          tablet: 10.5,
+          desktop: 11,
+        );
+        final spacing = _getPadding(
+          screenWidth,
+          mobile: 10,
+          tablet: 12,
+          desktop: 14,
+        );
+
         return StatefulBuilder(
           builder: (context, setState) {
             final isHovered = ValueNotifier<bool>(false);
-            
+
             return ValueListenableBuilder<bool>(
               valueListenable: isHovered,
               builder: (context, hovered, child) {
@@ -2938,8 +3513,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                             ..scale(hovered ? 1.1 : 1.0)
                             ..rotateZ(hovered ? 0.05 : 0.0),
                           child: Icon(icon, color: Colors.white, size: iconSize)
-                              .animate(onPlay: (controller) => controller.repeat())
-                              .shimmer(duration: 2000.ms, color: Colors.white.withValues(alpha: 0.3)),
+                              .animate(
+                                onPlay: (controller) => controller.repeat(),
+                              )
+                              .shimmer(
+                                duration: 2000.ms,
+                                color: Colors.white.withValues(alpha: 0.3),
+                              ),
                         ),
                         SizedBox(height: spacing),
                         AnimatedDefaultTextStyle(
@@ -2954,7 +3534,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                             count.toString(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                        ),
+                          ),
                         ),
                         const SizedBox(height: 3),
                         Text(
@@ -3000,18 +3580,53 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     return Builder(
       builder: (context) {
         final screenWidth = MediaQuery.of(context).size.width;
-        final cardPadding = _getPadding(screenWidth, mobile: 3, tablet: 5, desktop: 7);
-        final iconSize = _getIconSize(screenWidth, mobile: 11, tablet: 15, desktop: 19);
-        final iconPadding = _getPadding(screenWidth, mobile: 2.5, tablet: 4.5, desktop: 6.5);
-        final titleFontSize = _getFontSize(screenWidth, mobile: 8, tablet: 9, desktop: 10);
-        final subtitleFontSize = _getFontSize(screenWidth, mobile: 6, tablet: 7, desktop: 8);
-        final iconSpacing = _getPadding(screenWidth, mobile: 1.5, tablet: 2.5, desktop: 3.5);
-        final textSpacing = _getPadding(screenWidth, mobile: 0, tablet: 0.5, desktop: 0.5);
-        
+        final cardPadding = _getPadding(
+          screenWidth,
+          mobile: 3,
+          tablet: 5,
+          desktop: 7,
+        );
+        final iconSize = _getIconSize(
+          screenWidth,
+          mobile: 11,
+          tablet: 15,
+          desktop: 19,
+        );
+        final iconPadding = _getPadding(
+          screenWidth,
+          mobile: 2.5,
+          tablet: 4.5,
+          desktop: 6.5,
+        );
+        final titleFontSize = _getFontSize(
+          screenWidth,
+          mobile: 8,
+          tablet: 9,
+          desktop: 10,
+        );
+        final subtitleFontSize = _getFontSize(
+          screenWidth,
+          mobile: 6,
+          tablet: 7,
+          desktop: 8,
+        );
+        final iconSpacing = _getPadding(
+          screenWidth,
+          mobile: 1.5,
+          tablet: 2.5,
+          desktop: 3.5,
+        );
+        final textSpacing = _getPadding(
+          screenWidth,
+          mobile: 0,
+          tablet: 0.5,
+          desktop: 0.5,
+        );
+
         return StatefulBuilder(
           builder: (context, setState) {
             final isHovered = ValueNotifier<bool>(false);
-            
+
             return ValueListenableBuilder<bool>(
               valueListenable: isHovered,
               builder: (context, hovered, child) {
@@ -3032,7 +3647,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                           borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: hovered 
+                              color: hovered
                                   ? color.withValues(alpha: 0.25)
                                   : Colors.black.withValues(alpha: 0.05),
                               blurRadius: hovered ? 12 : 6,
@@ -3071,34 +3686,42 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                               ),
                               transform: Matrix4.identity()
                                 ..scale(hovered ? 1.02 : 1.0),
-                              child: Icon(
-                                icon, 
-                                color: Colors.white, 
-                                size: iconSize,
-                              )
-                                  .animate(onPlay: hovered ? (controller) => controller.repeat() : null)
-                                  .shimmer(
-                                    duration: 1500.ms,
-                                    color: Colors.white.withValues(alpha: 0.3),
-                                  ),
+                              child:
+                                  Icon(
+                                        icon,
+                                        color: Colors.white,
+                                        size: iconSize,
+                                      )
+                                      .animate(
+                                        onPlay: hovered
+                                            ? (controller) =>
+                                                  controller.repeat()
+                                            : null,
+                                      )
+                                      .shimmer(
+                                        duration: 1500.ms,
+                                        color: Colors.white.withValues(
+                                          alpha: 0.3,
+                                        ),
+                                      ),
                             ),
                             SizedBox(height: iconSpacing),
                             // Title Text with hover color
                             Flexible(
                               fit: FlexFit.loose,
                               child: AnimatedDefaultTextStyle(
-                              duration: const Duration(milliseconds: 300),
-                              style: TextStyle(
-                                fontSize: titleFontSize,
-                                fontWeight: FontWeight.bold,
-                                color: hovered ? color : Colors.black87,
+                                duration: const Duration(milliseconds: 300),
+                                style: TextStyle(
+                                  fontSize: titleFontSize,
+                                  fontWeight: FontWeight.bold,
+                                  color: hovered ? color : Colors.black87,
                                   height: 0.95,
-                              ),
-                              child: Text(
-                                title,
-                                textAlign: TextAlign.center,
+                                ),
+                                child: Text(
+                                  title,
+                                  textAlign: TextAlign.center,
                                   maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ),
@@ -3107,15 +3730,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                             Flexible(
                               fit: FlexFit.loose,
                               child: Text(
-                              subtitle,
-                              style: TextStyle(
-                                fontSize: subtitleFontSize,
-                                color: Colors.grey[600],
+                                subtitle,
+                                style: TextStyle(
+                                  fontSize: subtitleFontSize,
+                                  color: Colors.grey[600],
                                   height: 0.95,
-                              ),
-                              textAlign: TextAlign.center,
+                                ),
+                                textAlign: TextAlign.center,
                                 maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ],
@@ -3141,17 +3764,47 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     return Builder(
       builder: (context) {
         final screenWidth = MediaQuery.of(context).size.width;
-        final cardPadding = _getPadding(screenWidth, mobile: 14, tablet: 16, desktop: 18);
-        final iconSize = _getIconSize(screenWidth, mobile: 22, tablet: 24, desktop: 26);
-        final iconPadding = _getPadding(screenWidth, mobile: 10, tablet: 12, desktop: 14);
-        final titleFontSize = _getFontSize(screenWidth, mobile: 14, tablet: 15, desktop: 16);
-        final subtitleFontSize = _getFontSize(screenWidth, mobile: 12, tablet: 12.5, desktop: 13);
-        final spacing = _getPadding(screenWidth, mobile: 12, tablet: 14, desktop: 16);
-        
+        final cardPadding = _getPadding(
+          screenWidth,
+          mobile: 14,
+          tablet: 16,
+          desktop: 18,
+        );
+        final iconSize = _getIconSize(
+          screenWidth,
+          mobile: 22,
+          tablet: 24,
+          desktop: 26,
+        );
+        final iconPadding = _getPadding(
+          screenWidth,
+          mobile: 10,
+          tablet: 12,
+          desktop: 14,
+        );
+        final titleFontSize = _getFontSize(
+          screenWidth,
+          mobile: 14,
+          tablet: 15,
+          desktop: 16,
+        );
+        final subtitleFontSize = _getFontSize(
+          screenWidth,
+          mobile: 12,
+          tablet: 12.5,
+          desktop: 13,
+        );
+        final spacing = _getPadding(
+          screenWidth,
+          mobile: 12,
+          tablet: 14,
+          desktop: 16,
+        );
+
         return StatefulBuilder(
           builder: (context, setState) {
             final isHovered = ValueNotifier<bool>(false);
-            
+
             return ValueListenableBuilder<bool>(
               valueListenable: isHovered,
               builder: (context, hovered, child) {
@@ -3189,7 +3842,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                             gradient: LinearGradient(
                               colors: [
                                 color.withValues(alpha: hovered ? 0.3 : 0.2),
-                                color.withValues(alpha: hovered ? 0.2 : 0.1)
+                                color.withValues(alpha: hovered ? 0.2 : 0.1),
                               ],
                             ),
                             borderRadius: BorderRadius.circular(14),
@@ -3276,19 +3929,44 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                   color: AppTheme.primaryBlue.withOpacity(0.3),
                   blurRadius: 20,
                   offset: const Offset(0, 4),
-              ),
+                ),
               ],
             ),
             child: SafeArea(
               child: Builder(
                 builder: (context) {
                   final screenWidth = MediaQuery.of(context).size.width;
-                  final headerPadding = _getPadding(screenWidth, mobile: 16, tablet: 18, desktop: 20);
-                  final iconSize = _getIconSize(screenWidth, mobile: 32, tablet: 36, desktop: 40);
-                  final iconPadding = _getPadding(screenWidth, mobile: 12, tablet: 14, desktop: 16);
-                  final labelFontSize = _getFontSize(screenWidth, mobile: 13, tablet: 14, desktop: 15);
-                  final nameFontSize = _getFontSize(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-                  
+                  final headerPadding = _getPadding(
+                    screenWidth,
+                    mobile: 16,
+                    tablet: 18,
+                    desktop: 20,
+                  );
+                  final iconSize = _getIconSize(
+                    screenWidth,
+                    mobile: 32,
+                    tablet: 36,
+                    desktop: 40,
+                  );
+                  final iconPadding = _getPadding(
+                    screenWidth,
+                    mobile: 12,
+                    tablet: 14,
+                    desktop: 16,
+                  );
+                  final labelFontSize = _getFontSize(
+                    screenWidth,
+                    mobile: 13,
+                    tablet: 14,
+                    desktop: 15,
+                  );
+                  final nameFontSize = _getFontSize(
+                    screenWidth,
+                    mobile: 20,
+                    tablet: 22,
+                    desktop: 24,
+                  );
+
                   return Padding(
                     padding: EdgeInsets.all(headerPadding),
                     child: Column(
@@ -3297,52 +3975,67 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                         Row(
                           children: [
                             Container(
-                              width: iconSize + (iconPadding * 2),
-                              height: iconSize + (iconPadding * 2),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.25),
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.1),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ],
-                              ),
-                              child: ClipOval(
-                                child: _adminProfileImageUrl != null && _adminProfileImageUrl!.isNotEmpty
-                                    ? CachedNetworkImage(
-                                        imageUrl: _adminProfileImageUrl!,
-                                        fit: BoxFit.cover,
-                                        placeholder: (context, url) => Container(
-                                          color: Colors.white.withOpacity(0.2),
-                                          child: Center(
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              color: Colors.white,
-                                            ),
-                              ),
-                                        ),
-                                        errorWidget: (context, url, error) => Container(
-                                          color: Colors.white.withOpacity(0.2),
-                              child: Icon(
-                                            Icons.admin_panel_settings_rounded,
-                                color: Colors.white,
-                                size: iconSize,
-                              ),
-                            ),
-                                      )
-                                    : Container(
-                                        color: Colors.white.withOpacity(0.2),
-                                        child: Icon(
-                                          Icons.admin_panel_settings_rounded,
-                                          color: Colors.white,
-                                          size: iconSize,
-                                        ),
+                                  width: iconSize + (iconPadding * 2),
+                                  height: iconSize + (iconPadding * 2),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.25),
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.1),
+                                        blurRadius: 10,
+                                        offset: const Offset(0, 4),
                                       ),
-                              ),
-                            )
+                                    ],
+                                  ),
+                                  child: ClipOval(
+                                    child:
+                                        _adminProfileImageUrl != null &&
+                                            _adminProfileImageUrl!.isNotEmpty
+                                        ? CachedNetworkImage(
+                                            imageUrl: _adminProfileImageUrl!,
+                                            fit: BoxFit.cover,
+                                            placeholder: (context, url) =>
+                                                Container(
+                                                  color: Colors.white
+                                                      .withOpacity(0.2),
+                                                  child: Center(
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          color: Colors.white,
+                                                        ),
+                                                  ),
+                                                ),
+                                            errorWidget:
+                                                (
+                                                  context,
+                                                  url,
+                                                  error,
+                                                ) => Container(
+                                                  color: Colors.white
+                                                      .withOpacity(0.2),
+                                                  child: Icon(
+                                                    Icons
+                                                        .admin_panel_settings_rounded,
+                                                    color: Colors.white,
+                                                    size: iconSize,
+                                                  ),
+                                                ),
+                                          )
+                                        : Container(
+                                            color: Colors.white.withOpacity(
+                                              0.2,
+                                            ),
+                                            child: Icon(
+                                              Icons
+                                                  .admin_panel_settings_rounded,
+                                              color: Colors.white,
+                                              size: iconSize,
+                                            ),
+                                          ),
+                                  ),
+                                )
                                 .animate()
                                 .scale(
                                   begin: const Offset(0.8, 0.8),
@@ -3357,32 +4050,42 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Admin Panel',
-                                    style: TextStyle(
-                                      color: Colors.white.withOpacity(0.95),
-                                      fontSize: labelFontSize,
-                                      fontWeight: FontWeight.w500,
-                                      letterSpacing: 0.5,
-                                  ),
-                                  )
+                                        'Admin Panel',
+                                        style: TextStyle(
+                                          color: Colors.white.withOpacity(0.95),
+                                          fontSize: labelFontSize,
+                                          fontWeight: FontWeight.w500,
+                                          letterSpacing: 0.5,
+                                        ),
+                                      )
                                       .animate()
                                       .fadeIn(duration: 400.ms, delay: 100.ms)
-                                      .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 100.ms),
+                                      .slideX(
+                                        begin: -0.2,
+                                        end: 0,
+                                        duration: 500.ms,
+                                        delay: 100.ms,
+                                      ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    _adminName ?? 'Admin',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: nameFontSize,
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 0.3,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  )
+                                        _adminName ?? 'Admin',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: nameFontSize,
+                                          fontWeight: FontWeight.bold,
+                                          letterSpacing: 0.3,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      )
                                       .animate()
                                       .fadeIn(duration: 400.ms, delay: 200.ms)
-                                      .slideX(begin: -0.2, end: 0, duration: 500.ms, delay: 200.ms),
+                                      .slideX(
+                                        begin: -0.2,
+                                        end: 0,
+                                        duration: 500.ms,
+                                        delay: 200.ms,
+                                      ),
                                 ],
                               ),
                             ),
@@ -3390,35 +4093,38 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                         ),
                         const SizedBox(height: 20),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: Colors.white.withOpacity(0.3),
-                              width: 1,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.verified_rounded,
-                                color: Colors.white,
-                                size: 16,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
                               ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Administrator',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.3),
+                                  width: 1,
+                                ),
                               ),
-                            ),
-                          ],
-                          ),
-                        )
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.verified_rounded,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    'Administrator',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
                             .animate()
                             .fadeIn(duration: 400.ms, delay: 300.ms)
                             .scale(
@@ -3426,7 +4132,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                               end: const Offset(1, 1),
                               duration: 400.ms,
                               delay: 300.ms,
-                        ),
+                            ),
                       ],
                     ),
                   );
@@ -3465,7 +4171,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       title: 'City Management',
                       onTap: () {
                         Navigator.pop(context);
-                        Navigator.pushNamed(context, AppRoutes.adminCityManagement);
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.adminCityManagement,
+                        );
                       },
                       delay: 50,
                     ),
@@ -3474,7 +4183,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       title: 'Attraction Management',
                       onTap: () {
                         Navigator.pop(context);
-                        Navigator.pushNamed(context, AppRoutes.adminAttractionManagement);
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.adminAttractionManagement,
+                        );
                       },
                       delay: 100,
                     ),
@@ -3490,7 +4202,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       title: 'User Management',
                       onTap: () {
                         Navigator.pop(context);
-                        Navigator.pushNamed(context, AppRoutes.adminUserManagement);
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.adminUserManagement,
+                        );
                       },
                       delay: 150,
                     ),
@@ -3499,7 +4214,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       title: 'Review Management',
                       onTap: () {
                         Navigator.pop(context);
-                        Navigator.pushNamed(context, AppRoutes.adminReviewManagement);
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.adminReviewManagement,
+                        );
                       },
                       delay: 200,
                     ),
@@ -3515,7 +4233,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                       title: 'Notifications',
                       onTap: () {
                         Navigator.pop(context);
-                        Navigator.pushNamed(context, AppRoutes.adminNotificationManagement);
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.adminNotificationManagement,
+                        );
                       },
                       delay: 250,
                     ),
@@ -3571,63 +4292,57 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
 
           // Enhanced Drawer Footer
           Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.grey[50]!,
-                  Colors.grey[100]!,
-                ],
-              ),
-              border: Border(
-                top: BorderSide(
-                  color: Colors.grey[300]!,
-                  width: 1.5,
-                ),
-              ),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primaryBlue.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(10),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.grey[50]!, Colors.grey[100]!],
                   ),
-                  child: Icon(
-                    Icons.info_outline_rounded,
-                    size: 18,
-                    color: AppTheme.primaryBlue,
+                  border: Border(
+                    top: BorderSide(color: Colors.grey[300]!, width: 1.5),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'City Guide Admin',
-                    style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.grey[800],
-                        ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppTheme.primaryBlue.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      Text(
-                        'Version 1.0.0',
-                        style: TextStyle(
-                          fontSize: 11,
-                      color: Colors.grey[600],
-                  ),
+                      child: Icon(
+                        Icons.info_outline_rounded,
+                        size: 18,
+                        color: AppTheme.primaryBlue,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'City Guide Admin',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey[800],
+                            ),
+                          ),
+                          Text(
+                            'Version 1.0.0',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Colors.grey[600],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-              ],
-            ),
-          )
+              )
               .animate()
               .fadeIn(duration: 400.ms, delay: 600.ms)
               .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: 600.ms),
@@ -3643,14 +4358,29 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     return Builder(
       builder: (context) {
         final screenWidth = MediaQuery.of(context).size.width;
-        final sectionPadding = _getPadding(screenWidth, mobile: 16, tablet: 18, desktop: 20);
-        final sectionFontSize = _getFontSize(screenWidth, mobile: 11, tablet: 11.5, desktop: 12);
-        
+        final sectionPadding = _getPadding(
+          screenWidth,
+          mobile: 16,
+          tablet: 18,
+          desktop: 20,
+        );
+        final sectionFontSize = _getFontSize(
+          screenWidth,
+          mobile: 11,
+          tablet: 11.5,
+          desktop: 12,
+        );
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(sectionPadding, sectionPadding, sectionPadding, 12),
+              padding: EdgeInsets.fromLTRB(
+                sectionPadding,
+                sectionPadding,
+                sectionPadding,
+                12,
+              ),
               child: Row(
                 children: [
                   Container(
@@ -3670,14 +4400,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
                   ),
                   const SizedBox(width: 8),
                   Text(
-                title.toUpperCase(),
-                style: TextStyle(
-                  fontSize: sectionFontSize,
+                    title.toUpperCase(),
+                    style: TextStyle(
+                      fontSize: sectionFontSize,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.primaryBlue,
                       letterSpacing: 1.5,
                     ),
-                ),
+                  ),
                 ],
               ),
             ),
@@ -3700,138 +4430,180 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Ticker
     return Builder(
       builder: (context) {
         final screenWidth = MediaQuery.of(context).size.width;
-        final iconSize = _getIconSize(screenWidth, mobile: 22, tablet: 24, desktop: 26);
-        final iconPadding = _getPadding(screenWidth, mobile: 8, tablet: 9, desktop: 10);
-        final titleFontSize = _getFontSize(screenWidth, mobile: 15, tablet: 15.5, desktop: 16);
-        final itemMargin = _getPadding(screenWidth, mobile: 8, tablet: 10, desktop: 12);
-        final trailingSize = _getIconSize(screenWidth, mobile: 20, tablet: 22, desktop: 24);
-        
+        final iconSize = _getIconSize(
+          screenWidth,
+          mobile: 22,
+          tablet: 24,
+          desktop: 26,
+        );
+        final iconPadding = _getPadding(
+          screenWidth,
+          mobile: 8,
+          tablet: 9,
+          desktop: 10,
+        );
+        final titleFontSize = _getFontSize(
+          screenWidth,
+          mobile: 15,
+          tablet: 15.5,
+          desktop: 16,
+        );
+        final itemMargin = _getPadding(
+          screenWidth,
+          mobile: 8,
+          tablet: 10,
+          desktop: 12,
+        );
+        final trailingSize = _getIconSize(
+          screenWidth,
+          mobile: 20,
+          tablet: 22,
+          desktop: 24,
+        );
+
         return Container(
-          margin: EdgeInsets.symmetric(horizontal: itemMargin, vertical: 6),
-          decoration: BoxDecoration(
-            gradient: isSelected
-                ? LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [
-                      AppTheme.primaryBlue.withOpacity(0.15),
-                      AppTheme.primaryBlue.withOpacity(0.08),
-                    ],
-                  )
-                : null,
-            color: isSelected ? null : Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
-            border: isSelected
-                ? Border.all(
-                    color: AppTheme.primaryBlue.withOpacity(0.3),
-                    width: 1.5,
-                  )
-                : null,
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: AppTheme.primaryBlue.withOpacity(0.2),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ]
-                : null,
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(14),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-                child: Row(
-                  children: [
-                    Container(
-              padding: EdgeInsets.all(iconPadding),
+              margin: EdgeInsets.symmetric(horizontal: itemMargin, vertical: 6),
               decoration: BoxDecoration(
-                        gradient: isSelected
-                            ? LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  AppTheme.primaryBlue,
-                                  AppTheme.primaryBlue.withOpacity(0.8),
-                                ],
-                              )
-                            : null,
-                color: isSelected
-                            ? null
-                    : (isDestructive
-                                ? Colors.red.withOpacity(0.1)
-                        : Colors.grey[100]),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: isSelected
-                            ? [
+                gradient: isSelected
+                    ? LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          AppTheme.primaryBlue.withOpacity(0.15),
+                          AppTheme.primaryBlue.withOpacity(0.08),
+                        ],
+                      )
+                    : null,
+                color: isSelected ? null : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
+                border: isSelected
+                    ? Border.all(
+                        color: AppTheme.primaryBlue.withOpacity(0.3),
+                        width: 1.5,
+                      )
+                    : null,
+                boxShadow: isSelected
+                    ? [
+                        BoxShadow(
+                          color: AppTheme.primaryBlue.withOpacity(0.2),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: onTap,
+                  borderRadius: BorderRadius.circular(14),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 4,
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(iconPadding),
+                          decoration: BoxDecoration(
+                            gradient: isSelected
+                                ? LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      AppTheme.primaryBlue,
+                                      AppTheme.primaryBlue.withOpacity(0.8),
+                                    ],
+                                  )
+                                : null,
+                            color: isSelected
+                                ? null
+                                : (isDestructive
+                                      ? Colors.red.withOpacity(0.1)
+                                      : Colors.grey[100]),
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: isSelected
+                                ? [
+                                    BoxShadow(
+                                      color: AppTheme.primaryBlue.withOpacity(
+                                        0.3,
+                                      ),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ]
+                                : null,
+                          ),
+                          child: Icon(
+                            icon,
+                            color: isSelected
+                                ? Colors.white
+                                : (isDestructive
+                                      ? Colors.red
+                                      : Colors.grey[700]),
+                            size: iconSize,
+                          ),
+                        ),
+                        SizedBox(width: itemMargin * 0.8),
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: titleFontSize,
+                              fontWeight: isSelected
+                                  ? FontWeight.bold
+                                  : FontWeight.w600,
+                              color: isSelected
+                                  ? AppTheme.primaryBlue
+                                  : (isDestructive
+                                        ? Colors.red
+                                        : Colors.black87),
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                        ),
+                        if (isSelected)
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: AppTheme.primaryBlue,
+                              shape: BoxShape.circle,
+                              boxShadow: [
                                 BoxShadow(
-                                  color: AppTheme.primaryBlue.withOpacity(0.3),
-                                  blurRadius: 8,
+                                  color: AppTheme.primaryBlue.withOpacity(0.4),
+                                  blurRadius: 6,
                                   offset: const Offset(0, 2),
                                 ),
-                              ]
-                            : null,
-              ),
-              child: Icon(
-                icon,
-                color: isSelected
-                            ? Colors.white
-                    : (isDestructive ? Colors.red : Colors.grey[700]),
-                size: iconSize,
-              ),
-            ),
-                    SizedBox(width: itemMargin * 0.8),
-                    Expanded(
-                      child: Text(
-              title,
-              style: TextStyle(
-                fontSize: titleFontSize,
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                color: isSelected
-                    ? AppTheme.primaryBlue
-                    : (isDestructive ? Colors.red : Colors.black87),
-                          letterSpacing: 0.2,
-                        ),
-              ),
-            ),
-                    if (isSelected)
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: AppTheme.primaryBlue,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppTheme.primaryBlue.withOpacity(0.4),
-                              blurRadius: 6,
-                              offset: const Offset(0, 2),
+                              ],
+                            ),
+                            child: Icon(
+                              Icons.check_rounded,
+                              color: Colors.white,
+                              size: trailingSize * 0.7,
+                            ),
+                          )
+                        else
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            color: Colors.grey[400],
+                            size: trailingSize,
+                          ),
+                      ],
                     ),
-                          ],
-                        ),
-                        child: Icon(
-                          Icons.check_rounded,
-                          color: Colors.white,
-                          size: trailingSize * 0.7,
-                        ),
-                      )
-                    else
-                      Icon(
-                        Icons.chevron_right_rounded,
-                    color: Colors.grey[400],
-                    size: trailingSize,
                   ),
-                  ],
                 ),
               ),
-            ),
-          ),
-        )
+            )
             .animate()
             .fadeIn(duration: 300.ms, delay: delay.ms)
-            .slideX(begin: -0.1, end: 0, duration: 400.ms, delay: delay.ms, curve: Curves.easeOut);
+            .slideX(
+              begin: -0.1,
+              end: 0,
+              duration: 400.ms,
+              delay: delay.ms,
+              curve: Curves.easeOut,
+            );
       },
     );
   }
@@ -3879,7 +4651,7 @@ class _AdminFullScreenImageScreen extends StatelessWidget {
                       child: CircularProgressIndicator(
                         value: loadingProgress.expectedTotalBytes != null
                             ? loadingProgress.cumulativeBytesLoaded /
-                                loadingProgress.expectedTotalBytes!
+                                  loadingProgress.expectedTotalBytes!
                             : null,
                         color: Colors.white,
                       ),
@@ -3912,7 +4684,7 @@ class _AdminFullScreenImageScreen extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             // Close button
             Positioned(
               top: 16,

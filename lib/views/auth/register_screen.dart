@@ -114,103 +114,6 @@ class _RegisterScreenState extends State<RegisterScreen> with TickerProviderStat
     Navigator.pushReplacementNamed(context, AppRoutes.login);
   }
 
-  Future<void> _handleGoogleRegister() async {
-    setState(() {
-      _isLoading = true;
-    });
-
-    try {
-      // Register with Google
-      Map<String, dynamic> result = await FirebaseService.registerWithGoogle();
-
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-
-        if (result['success'] == true) {
-          String role = result['role'] ?? 'user';
-          // Get user name from userData
-          Map<String, dynamic>? userData = result['userData'];
-          String userName = userData?['name'] ?? 'User';
-
-          // Show success message
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Registration successful! Welcome $userName'),
-              backgroundColor: Colors.green,
-              behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 2),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          );
-
-          // Navigate based on role
-          Future.delayed(const Duration(seconds: 1), () {
-            if (mounted) {
-              if (role == 'admin') {
-                Navigator.pushReplacementNamed(context, AppRoutes.adminDashboard);
-              } else {
-                Navigator.pushReplacementNamed(context, AppRoutes.home);
-              }
-            }
-          });
-        } else {
-          // Check if user canceled (closed popup)
-          bool isCanceled = result['canceled'] == true;
-          final errorMessage = result['error'] ?? 'Google Registration failed';
-          
-          // Only show error if user didn't cancel (silently handle cancel)
-          if (!isCanceled) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Row(
-                  children: [
-                    const Icon(Icons.error_outline, color: Colors.white, size: 20),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        errorMessage,
-                        style: const TextStyle(fontSize: 14),
-                      ),
-                    ),
-                  ],
-                ),
-                backgroundColor: Colors.red,
-                behavior: SnackBarBehavior.floating,
-                duration: const Duration(seconds: 4),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                margin: const EdgeInsets.all(16),
-              ),
-            );
-          }
-          // If canceled, don't show any error message (user intentionally closed)
-        }
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: ${e.toString()}'),
-            backgroundColor: Colors.red,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        );
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -409,23 +312,6 @@ class _RegisterScreenState extends State<RegisterScreen> with TickerProviderStat
                                                   .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1), duration: 600.ms, delay: 650.ms, curve: Curves.elasticOut)
                                                   .shimmer(delay: 1000.ms, duration: 1500.ms, color: Colors.white.withOpacity(0.5)),
                                               const SizedBox(height: 28),
-
-                        // Divider
-                        const CustomDividerWidget()
-                            .animate()
-                            .fadeIn(duration: 400.ms, delay: 700.ms)
-                            .scaleX(begin: 0, end: 1, duration: 500.ms, delay: 700.ms, curve: Curves.easeOut),
-                        const SizedBox(height: 28),
-
-                        // Google Register Button
-                        CustomGoogleButton(
-                          onPressed: _handleGoogleRegister,
-                          text: 'Register with Google',
-                        )
-                            .animate()
-                            .fadeIn(duration: 500.ms, delay: 750.ms, curve: Curves.easeOut)
-                            .slideX(begin: 0.2, end: 0, duration: 600.ms, delay: 750.ms, curve: Curves.easeOutCubic),
-                        const SizedBox(height: 28),
 
                         // Login Link
                         LoginLinkWidget(

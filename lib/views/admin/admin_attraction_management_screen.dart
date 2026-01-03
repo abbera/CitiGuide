@@ -10,15 +10,16 @@ import '../../services/cloudinary_service.dart';
 import '../../config/constants.dart';
 import '../../widgets/admin_bottom_app_bar.dart';
 
-
 class AdminAttractionManagementScreen extends StatefulWidget {
   const AdminAttractionManagementScreen({super.key});
 
   @override
-  State<AdminAttractionManagementScreen> createState() => _AdminAttractionManagementScreenState();
+  State<AdminAttractionManagementScreen> createState() =>
+      _AdminAttractionManagementScreenState();
 }
 
-class _AdminAttractionManagementScreenState extends State<AdminAttractionManagementScreen> {
+class _AdminAttractionManagementScreenState
+    extends State<AdminAttractionManagementScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _descriptionController = TextEditingController();
@@ -27,7 +28,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
   final _openingHoursController = TextEditingController();
   final _latitudeController = TextEditingController();
   final _longitudeController = TextEditingController();
-  
+
   bool _isLoading = false;
   bool _isUploadingImage = false;
   List<Map<String, dynamic>> _attractions = [];
@@ -41,10 +42,13 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
   String? _selectedCityId;
   String _status = 'active';
   final ImagePicker _picker = ImagePicker();
-  
+
   // Google Maps
   GoogleMapController? _mapController;
-  LatLng _selectedLocation = const LatLng(24.8607, 67.0011); // Default: Karachi, Pakistan
+  LatLng _selectedLocation = const LatLng(
+    24.8607,
+    67.0011,
+  ); // Default: Karachi, Pakistan
   final Set<Marker> _markers = {};
   bool _isMapLoading = true;
   bool _mapLoadError = false;
@@ -126,7 +130,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
         setState(() {
           _isUploadingImage = true;
         });
-        
+
         final bytes = await image.readAsBytes();
         setState(() {
           _imageBytes = bytes;
@@ -147,11 +151,11 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
 
   Future<String?> _uploadImage() async {
     if (_imageBytes == null) return _imageUrl;
-    
+
     setState(() {
       _isUploadingImage = true;
     });
-    
+
     try {
       // Upload to Cloudinary
       final url = await CloudinaryService().uploadImage(
@@ -159,11 +163,11 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
         folder: 'attraction_images',
         fileName: 'attraction_${DateTime.now().millisecondsSinceEpoch}',
       );
-      
+
       setState(() {
         _isUploadingImage = false;
       });
-      
+
       return url;
     } catch (e) {
       setState(() {
@@ -178,8 +182,8 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    e.toString().contains('Cloudinary') 
-                        ? e.toString() 
+                    e.toString().contains('Cloudinary')
+                        ? e.toString()
                         : 'Image upload error: ${e.toString()}',
                   ),
                 ),
@@ -187,7 +191,9 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
             ),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
             duration: const Duration(seconds: 5),
           ),
         );
@@ -248,7 +254,11 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(_isEditing ? 'Attraction updated successfully!' : 'Attraction added successfully!'),
+              content: Text(
+                _isEditing
+                    ? 'Attraction updated successfully!'
+                    : 'Attraction added successfully!',
+              ),
               backgroundColor: Colors.green,
             ),
           );
@@ -271,7 +281,9 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
               ),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
           );
         }
@@ -298,7 +310,10 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       _status = 'active';
       _isLoading = false;
       _isUploadingImage = false;
-      _selectedLocation = const LatLng(24.8607, 67.0011); // Reset to default (Karachi)
+      _selectedLocation = const LatLng(
+        24.8607,
+        67.0011,
+      ); // Reset to default (Karachi)
       _markers.clear();
       _mapLoadError = false;
       _isMapLoading = true;
@@ -315,7 +330,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
   void _editAttraction(Map<String, dynamic> attraction) {
     final lat = attraction['latitude'] ?? 0.0;
     final lng = attraction['longitude'] ?? 0.0;
-    
+
     setState(() {
       _isEditing = true;
       _isAdding = true;
@@ -331,7 +346,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       _selectedCategory = attraction['category'] ?? 'Restaurant';
       _selectedCityId = attraction['cityId'];
       _status = attraction['status'] ?? 'active';
-      
+
       // Update map location if coordinates exist
       if (lat != 0.0 && lng != 0.0) {
         _selectedLocation = LatLng(lat.toDouble(), lng.toDouble());
@@ -343,7 +358,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       }
     });
   }
-  
+
   void _updateMarker(LatLng position) {
     setState(() {
       _selectedLocation = position;
@@ -363,7 +378,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       _longitudeController.text = position.longitude.toStringAsFixed(6);
     });
   }
-  
+
   void _updateLocationFromMap(LatLng position) {
     setState(() {
       _selectedLocation = position;
@@ -371,7 +386,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       _longitudeController.text = position.longitude.toStringAsFixed(6);
     });
   }
-  
+
   void _onMapCreated(GoogleMapController controller) {
     _mapController = controller;
     setState(() {
@@ -380,20 +395,21 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
     });
     _updateMarker(_selectedLocation);
   }
-  
+
   void _onMapTap(LatLng position) {
     _updateLocationFromMap(position);
     _updateMarker(position);
   }
-  
+
   void _handleMapError() {
     setState(() {
       _mapLoadError = true;
       _isMapLoading = false;
-      _mapErrorMessage = 'Google Maps could not be loaded. Please enter coordinates manually.';
+      _mapErrorMessage =
+          'Google Maps could not be loaded. Please enter coordinates manually.';
     });
   }
-  
+
   Widget _buildGoogleMap() {
     try {
       return Stack(
@@ -416,9 +432,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
           if (_isMapLoading)
             Container(
               color: Colors.white.withValues(alpha: 0.8),
-              child: const Center(
-                child: CircularProgressIndicator(),
-              ),
+              child: const Center(child: CircularProgressIndicator()),
             ),
         ],
       );
@@ -430,7 +444,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       return _buildMapFallback();
     }
   }
-  
+
   Widget _buildMapFallback() {
     return Container(
       color: Colors.grey[100],
@@ -438,11 +452,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.map_outlined,
-            size: 64,
-            color: Colors.grey[400],
-          ),
+          Icon(Icons.map_outlined, size: 64, color: Colors.grey[400]),
           const SizedBox(height: 16),
           Text(
             'Map Not Available',
@@ -456,10 +466,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
           Text(
             _mapErrorMessage ?? 'Please enter latitude and longitude manually',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
           ),
           const SizedBox(height: 16),
           Container(
@@ -476,10 +483,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
                 Flexible(
                   child: Text(
                     'You can still add attractions by entering coordinates below',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppTheme.primaryBlue,
-                    ),
+                    style: TextStyle(fontSize: 12, color: AppTheme.primaryBlue),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -535,12 +539,16 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
                 children: [
                   const Icon(Icons.check_circle, color: Colors.white),
                   const SizedBox(width: 12),
-                  const Expanded(child: Text('Attraction deleted successfully!')),
+                  const Expanded(
+                    child: Text('Attraction deleted successfully!'),
+                  ),
                 ],
               ),
               backgroundColor: Colors.green,
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
           );
         }
@@ -559,7 +567,9 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
               ),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
           );
         }
@@ -581,35 +591,45 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
             final iconSize = isMobile ? 20.0 : 24.0;
             final iconPadding = isMobile ? 6.0 : 8.0;
             final spacing = isMobile ? 8.0 : 12.0;
-            final titleText = isMobile ? 'Attractions' : 'Attraction Management';
-            
+            final titleText = isMobile
+                ? 'Attractions'
+                : 'Attraction Management';
+
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: EdgeInsets.all(iconPadding),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(Icons.place, size: iconSize),
-                )
+                      padding: EdgeInsets.all(iconPadding),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(Icons.place, size: iconSize),
+                    )
                     .animate()
                     .fadeIn(duration: 600.ms)
-                    .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1), duration: 700.ms),
+                    .scale(
+                      begin: const Offset(0.8, 0.8),
+                      end: const Offset(1, 1),
+                      duration: 700.ms,
+                    ),
                 SizedBox(width: spacing),
                 Flexible(
-                  child: Text(
-                    titleText,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: isMobile ? 16 : 18,
-                    ),
-                  )
-                      .animate()
-                      .fadeIn(duration: 600.ms, delay: 100.ms)
-                      .slideX(begin: -0.2, end: 0, duration: 700.ms, delay: 100.ms),
+                  child:
+                      Text(
+                            titleText,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: isMobile ? 16 : 18),
+                          )
+                          .animate()
+                          .fadeIn(duration: 600.ms, delay: 100.ms)
+                          .slideX(
+                            begin: -0.2,
+                            end: 0,
+                            duration: 700.ms,
+                            delay: 100.ms,
+                          ),
                 ),
               ],
             );
@@ -650,337 +670,470 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
                             children: [
                               // Header
                               Container(
-                                padding: const EdgeInsets.all(20),
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      AppTheme.accentYellow,
-                                      AppTheme.accentYellow.withValues(alpha: 0.8),
-                                    ],
-                                  ),
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white.withValues(alpha: 0.2),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Icon(
-                                        _isEditing ? Icons.edit_rounded : Icons.add_business_rounded,
-                                        color: Colors.white,
-                                        size: 28,
-                                      ),
-                                    )
-                                        .animate()
-                                        .fadeIn(duration: 600.ms)
-                                        .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1), duration: 700.ms),
-                                    const SizedBox(width: 16),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            _isEditing ? 'Edit Attraction' : 'Add New Attraction',
-                                            style: const TextStyle(
-                                              fontSize: 24,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
-                                            ),
-                                          )
-                                              .animate()
-                                              .fadeIn(duration: 600.ms, delay: 100.ms)
-                                              .slideX(begin: -0.2, end: 0, duration: 700.ms, delay: 100.ms),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            _isEditing ? 'Update attraction information' : 'Create a new attraction entry',
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.white.withValues(alpha: 0.9),
-                                            ),
-                                          )
-                                              .animate()
-                                              .fadeIn(duration: 600.ms, delay: 200.ms)
-                                              .slideX(begin: -0.2, end: 0, duration: 700.ms, delay: 200.ms),
+                                    padding: const EdgeInsets.all(20),
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        colors: [
+                                          AppTheme.accentYellow,
+                                          AppTheme.accentYellow.withValues(
+                                            alpha: 0.8,
+                                          ),
                                         ],
                                       ),
+                                      borderRadius: BorderRadius.circular(20),
                                     ),
-                                  ],
-                                ),
-                              )
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                              padding: const EdgeInsets.all(12),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white.withValues(
+                                                  alpha: 0.2,
+                                                ),
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                              child: Icon(
+                                                _isEditing
+                                                    ? Icons.edit_rounded
+                                                    : Icons
+                                                          .add_business_rounded,
+                                                color: Colors.white,
+                                                size: 28,
+                                              ),
+                                            )
+                                            .animate()
+                                            .fadeIn(duration: 600.ms)
+                                            .scale(
+                                              begin: const Offset(0.8, 0.8),
+                                              end: const Offset(1, 1),
+                                              duration: 700.ms,
+                                            ),
+                                        const SizedBox(width: 16),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                    _isEditing
+                                                        ? 'Edit Attraction'
+                                                        : 'Add New Attraction',
+                                                    style: const TextStyle(
+                                                      fontSize: 24,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.white,
+                                                    ),
+                                                  )
+                                                  .animate()
+                                                  .fadeIn(
+                                                    duration: 600.ms,
+                                                    delay: 100.ms,
+                                                  )
+                                                  .slideX(
+                                                    begin: -0.2,
+                                                    end: 0,
+                                                    duration: 700.ms,
+                                                    delay: 100.ms,
+                                                  ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                    _isEditing
+                                                        ? 'Update attraction information'
+                                                        : 'Create a new attraction entry',
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                      color: Colors.white
+                                                          .withValues(
+                                                            alpha: 0.9,
+                                                          ),
+                                                    ),
+                                                  )
+                                                  .animate()
+                                                  .fadeIn(
+                                                    duration: 600.ms,
+                                                    delay: 200.ms,
+                                                  )
+                                                  .slideX(
+                                                    begin: -0.2,
+                                                    end: 0,
+                                                    duration: 700.ms,
+                                                    delay: 200.ms,
+                                                  ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms)
-                                  .slideY(begin: -0.3, end: 0, duration: 700.ms),
+                                  .slideY(
+                                    begin: -0.3,
+                                    end: 0,
+                                    duration: 700.ms,
+                                  ),
                               const SizedBox(height: 24),
                               TextFormField(
-                                controller: _nameController,
-                                decoration: InputDecoration(
-                                  labelText: 'Attraction Name *',
-                                  hintText: 'Enter attraction name',
-                                  prefixIcon: const Icon(Icons.place),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey[50],
-                                ),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter attraction name';
-                                  }
-                                  return null;
-                                },
-                              )
+                                    controller: _nameController,
+                                    decoration: InputDecoration(
+                                      labelText: 'Attraction Name *',
+                                      hintText: 'Enter attraction name',
+                                      prefixIcon: const Icon(Icons.place),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.grey[50],
+                                    ),
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return 'Please enter attraction name';
+                                      }
+                                      return null;
+                                    },
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 300.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 300.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 300.ms,
+                                  ),
                               const SizedBox(height: 16),
                               DropdownButtonFormField<String>(
-                                value: _selectedCategory,
-                                decoration: InputDecoration(
-                                  labelText: 'Category *',
-                                  prefixIcon: const Icon(Icons.category),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey[50],
-                                ),
-                                items: ['Restaurant', 'Hotel', 'Event', 'Place']
-                                    .map((category) => DropdownMenuItem(
-                                          value: category,
-                                          child: Text(category),
-                                        ))
-                                    .toList(),
-                                onChanged: (value) {
-                                  setState(() {
-                                    _selectedCategory = value!;
-                                  });
-                                },
-                              )
+                                    value: _selectedCategory,
+                                    decoration: InputDecoration(
+                                      labelText: 'Category *',
+                                      prefixIcon: const Icon(Icons.category),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.grey[50],
+                                    ),
+                                    items:
+                                        [
+                                              'Restaurant',
+                                              'Hotel',
+                                              'Event',
+                                              'Place',
+                                            ]
+                                            .map(
+                                              (category) => DropdownMenuItem(
+                                                value: category,
+                                                child: Text(category),
+                                              ),
+                                            )
+                                            .toList(),
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _selectedCategory = value!;
+                                      });
+                                    },
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 400.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 400.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 400.ms,
+                                  ),
                               const SizedBox(height: 16),
                               DropdownButtonFormField<String>(
-                                value: _selectedCityId,
-                                decoration: InputDecoration(
-                                  labelText: 'City *',
-                                  prefixIcon: const Icon(Icons.location_city),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey[50],
-                                ),
-                                items: _cities.map<DropdownMenuItem<String>>((city) => DropdownMenuItem<String>(
-                                      value: city['id'] as String?,
-                                      child: Text(city['name'] ?? 'Unknown'),
-                                    )).toList(),
-                                onChanged: (value) {
-                                  setState(() {
-                                    _selectedCityId = value;
-                                  });
-                                },
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please select a city';
-                                  }
-                                  return null;
-                                },
-                              )
+                                    value: _selectedCityId,
+                                    decoration: InputDecoration(
+                                      labelText: 'City *',
+                                      prefixIcon: const Icon(
+                                        Icons.location_city,
+                                      ),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.grey[50],
+                                    ),
+                                    items: _cities
+                                        .map<DropdownMenuItem<String>>(
+                                          (city) => DropdownMenuItem<String>(
+                                            value: city['id'] as String?,
+                                            child: Text(
+                                              city['name'] ?? 'Unknown',
+                                            ),
+                                          ),
+                                        )
+                                        .toList(),
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _selectedCityId = value;
+                                      });
+                                    },
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return 'Please select a city';
+                                      }
+                                      return null;
+                                    },
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 500.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 500.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 500.ms,
+                                  ),
                               const SizedBox(height: 16),
                               TextFormField(
-                                controller: _descriptionController,
-                                maxLines: 4,
-                                decoration: InputDecoration(
-                                  labelText: 'Description *',
-                                  hintText: 'Enter attraction description',
-                                  prefixIcon: const Icon(Icons.description),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey[50],
-                                ),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter description';
-                                  }
-                                  return null;
-                                },
-                              )
+                                    controller: _descriptionController,
+                                    maxLines: 4,
+                                    decoration: InputDecoration(
+                                      labelText: 'Description *',
+                                      hintText: 'Enter attraction description',
+                                      prefixIcon: const Icon(Icons.description),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.grey[50],
+                                    ),
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return 'Please enter description';
+                                      }
+                                      return null;
+                                    },
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 600.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 600.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 600.ms,
+                                  ),
                               const SizedBox(height: 20),
                               // Image Picker with Loading
                               Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Attraction Image',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.grey[700],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  GestureDetector(
-                                    onTap: _isUploadingImage ? null : _pickImage,
-                                    child: Container(
-                                      height: 200,
-                                      decoration: BoxDecoration(
-                                        color: Colors.grey[100],
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(
-                                          color: AppTheme.primaryBlue.withValues(alpha: 0.3),
-                                          width: 2,
-                                          style: BorderStyle.solid,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Attraction Image',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.grey[700],
                                         ),
                                       ),
-                                      child: Stack(
-                                        children: [
-                                          if (_isUploadingImage)
-                                            Center(
-                                              child: Column(
-                                                mainAxisAlignment: MainAxisAlignment.center,
-                                                children: [
-                                                  const CircularProgressIndicator(),
-                                                  const SizedBox(height: 16),
-                                                  Text(
-                                                    'Loading image...',
-                                                    style: TextStyle(
-                                                      color: Colors.grey[600],
-                                                      fontSize: 14,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            )
-                                          else if (_imageBytes != null)
-                                            ClipRRect(
-                                              borderRadius: BorderRadius.circular(18),
-                                              child: Image.memory(_imageBytes!, fit: BoxFit.cover, width: double.infinity),
-                                            )
-                                          else if (_imageUrl != null && _imageUrl!.isNotEmpty)
-                                            ClipRRect(
-                                              borderRadius: BorderRadius.circular(18),
-                                              child: Image.network(_imageUrl!, fit: BoxFit.cover, width: double.infinity),
-                                            )
-                                          else
-                                            Column(
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  padding: const EdgeInsets.all(20),
-                                                  decoration: BoxDecoration(
-                                                    color: AppTheme.accentYellow.withValues(alpha: 0.1),
-                                                    shape: BoxShape.circle,
-                                                  ),
-                                                  child: Icon(
-                                                    Icons.add_photo_alternate_rounded,
-                                                    size: 50,
-                                                    color: AppTheme.accentYellow,
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 16),
-                                                Text(
-                                                  'Tap to add image',
-                                                  style: TextStyle(
-                                                    color: Colors.grey[600],
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 4),
-                                                Text(
-                                                  'Recommended: 1200x800px',
-                                                  style: TextStyle(
-                                                    color: Colors.grey[500],
-                                                    fontSize: 12,
-                                                  ),
-                                                ),
-                                              ],
+                                      const SizedBox(height: 12),
+                                      GestureDetector(
+                                        onTap: _isUploadingImage
+                                            ? null
+                                            : _pickImage,
+                                        child: Container(
+                                          height: 200,
+                                          decoration: BoxDecoration(
+                                            color: Colors.grey[100],
+                                            borderRadius: BorderRadius.circular(
+                                              20,
                                             ),
-                                          if (_imageBytes != null || (_imageUrl != null && _imageUrl!.isNotEmpty))
-                                            Positioned(
-                                              top: 8,
-                                              right: 8,
-                                              child: Container(
-                                                decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  shape: BoxShape.circle,
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: Colors.black.withValues(alpha: 0.2),
-                                                      blurRadius: 8,
+                                            border: Border.all(
+                                              color: AppTheme.primaryBlue
+                                                  .withValues(alpha: 0.3),
+                                              width: 2,
+                                              style: BorderStyle.solid,
+                                            ),
+                                          ),
+                                          child: Stack(
+                                            children: [
+                                              if (_isUploadingImage)
+                                                Center(
+                                                  child: Column(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      const CircularProgressIndicator(),
+                                                      const SizedBox(
+                                                        height: 16,
+                                                      ),
+                                                      Text(
+                                                        'Loading image...',
+                                                        style: TextStyle(
+                                                          color:
+                                                              Colors.grey[600],
+                                                          fontSize: 14,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                              else if (_imageBytes != null)
+                                                ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(18),
+                                                  child: Image.memory(
+                                                    _imageBytes!,
+                                                    fit: BoxFit.cover,
+                                                    width: double.infinity,
+                                                  ),
+                                                )
+                                              else if (_imageUrl != null &&
+                                                  _imageUrl!.isNotEmpty)
+                                                ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(18),
+                                                  child: Image.network(
+                                                    _imageUrl!,
+                                                    fit: BoxFit.cover,
+                                                    width: double.infinity,
+                                                  ),
+                                                )
+                                              else
+                                                Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                            20,
+                                                          ),
+                                                      decoration: BoxDecoration(
+                                                        color: AppTheme
+                                                            .accentYellow
+                                                            .withValues(
+                                                              alpha: 0.1,
+                                                            ),
+                                                        shape: BoxShape.circle,
+                                                      ),
+                                                      child: Icon(
+                                                        Icons
+                                                            .add_photo_alternate_rounded,
+                                                        size: 50,
+                                                        color: AppTheme
+                                                            .accentYellow,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 16),
+                                                    Text(
+                                                      'Tap to add image',
+                                                      style: TextStyle(
+                                                        color: Colors.grey[600],
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 4),
+                                                    Text(
+                                                      'Recommended: 1200x800px',
+                                                      style: TextStyle(
+                                                        color: Colors.grey[500],
+                                                        fontSize: 12,
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
-                                                child: IconButton(
-                                                  icon: const Icon(Icons.close, size: 20),
-                                                  color: Colors.red,
-                                                  onPressed: () {
-                                                    setState(() {
-                                                      _imageBytes = null;
-                                                      _imageUrl = null;
-                                                    });
-                                                  },
+                                              if (_imageBytes != null ||
+                                                  (_imageUrl != null &&
+                                                      _imageUrl!.isNotEmpty))
+                                                Positioned(
+                                                  top: 8,
+                                                  right: 8,
+                                                  child: Container(
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.white,
+                                                      shape: BoxShape.circle,
+                                                      boxShadow: [
+                                                        BoxShadow(
+                                                          color: Colors.black
+                                                              .withValues(
+                                                                alpha: 0.2,
+                                                              ),
+                                                          blurRadius: 8,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    child: IconButton(
+                                                      icon: const Icon(
+                                                        Icons.close,
+                                                        size: 20,
+                                                      ),
+                                                      color: Colors.red,
+                                                      onPressed: () {
+                                                        setState(() {
+                                                          _imageBytes = null;
+                                                          _imageUrl = null;
+                                                        });
+                                                      },
+                                                    ),
+                                                  ),
                                                 ),
-                                              ),
-                                            ),
-                                        ],
+                                            ],
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ),
-                                ],
-                              )
+                                    ],
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 700.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 700.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 700.ms,
+                                  ),
                               const SizedBox(height: 20),
                               TextFormField(
-                                controller: _contactController,
-                                decoration: InputDecoration(
-                                  labelText: 'Contact Number',
-                                  hintText: 'Enter contact number',
-                                  prefixIcon: const Icon(Icons.phone),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey[50],
-                                ),
-                                keyboardType: TextInputType.phone,
-                              )
+                                    controller: _contactController,
+                                    decoration: InputDecoration(
+                                      labelText: 'Contact Number',
+                                      hintText: 'Enter contact number',
+                                      prefixIcon: const Icon(Icons.phone),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.grey[50],
+                                    ),
+                                    keyboardType: TextInputType.phone,
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 800.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 800.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 800.ms,
+                                  ),
                               const SizedBox(height: 20),
                               TextFormField(
-                                controller: _websiteController,
-                                decoration: InputDecoration(
-                                  labelText: 'Website URL',
-                                  hintText: 'Enter website URL',
-                                  prefixIcon: const Icon(Icons.language),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey[50],
-                                ),
-                                keyboardType: TextInputType.url,
-                              )
+                                    controller: _websiteController,
+                                    decoration: InputDecoration(
+                                      labelText: 'Website URL',
+                                      hintText: 'Enter website URL',
+                                      prefixIcon: const Icon(Icons.language),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      filled: true,
+                                      fillColor: Colors.grey[50],
+                                    ),
+                                    keyboardType: TextInputType.url,
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 900.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 900.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 900.ms,
+                                  ),
                               const SizedBox(height: 20),
                               TextFormField(
                                 controller: _openingHoursController,
@@ -996,262 +1149,363 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
                                 ),
                               ),
                               const SizedBox(height: 20),
-                              
+
                               // Google Maps Section
                               Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: Colors.grey[50],
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(color: Colors.grey[300]!),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
+                                    padding: const EdgeInsets.all(16),
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[50],
+                                      borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(
+                                        color: Colors.grey[300]!,
+                                      ),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Icon(Icons.map, color: AppTheme.primaryBlue),
-                                        const SizedBox(width: 8),
-                                        const Text(
-                                          'Select Location on Map',
+                                        Row(
+                                          children: [
+                                            Icon(
+                                              Icons.map,
+                                              color: AppTheme.primaryBlue,
+                                            ),
+                                            const SizedBox(width: 8),
+                                            const Text(
+                                              'Select Location on Map',
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          _mapLoadError
+                                              ? 'Enter latitude and longitude manually below'
+                                              : 'Click on the map or drag the marker to set the location',
                                           style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w600,
+                                            fontSize: 12,
+                                            color: Colors.grey[600],
                                           ),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Container(
+                                          height: 300,
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                            border: Border.all(
+                                              color: Colors.grey[300]!,
+                                            ),
+                                          ),
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                            child: _mapLoadError
+                                                ? _buildMapFallback()
+                                                : _buildGoogleMap(),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: TextFormField(
+                                                controller: _latitudeController,
+                                                decoration: InputDecoration(
+                                                  labelText: 'Latitude',
+                                                  hintText: '0.0',
+                                                  prefixIcon: const Icon(
+                                                    Icons.location_on,
+                                                  ),
+                                                  border: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          12,
+                                                        ),
+                                                  ),
+                                                  filled: true,
+                                                  fillColor: Colors.white,
+                                                ),
+                                                keyboardType:
+                                                    const TextInputType.numberWithOptions(
+                                                      decimal: true,
+                                                    ),
+                                                onChanged: (value) {
+                                                  final lat = double.tryParse(
+                                                    value,
+                                                  );
+                                                  if (lat != null &&
+                                                      lat >= -90 &&
+                                                      lat <= 90) {
+                                                    setState(() {
+                                                      _selectedLocation =
+                                                          LatLng(
+                                                            lat,
+                                                            _selectedLocation
+                                                                .longitude,
+                                                          );
+                                                      if (!_mapLoadError &&
+                                                          _mapController !=
+                                                              null) {
+                                                        _updateMarker(
+                                                          _selectedLocation,
+                                                        );
+                                                      }
+                                                    });
+                                                  }
+                                                },
+                                              ),
+                                            ),
+                                            const SizedBox(width: 12),
+                                            Expanded(
+                                              child: TextFormField(
+                                                controller:
+                                                    _longitudeController,
+                                                decoration: InputDecoration(
+                                                  labelText: 'Longitude',
+                                                  hintText: '0.0',
+                                                  prefixIcon: const Icon(
+                                                    Icons.location_on,
+                                                  ),
+                                                  border: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          12,
+                                                        ),
+                                                  ),
+                                                  filled: true,
+                                                  fillColor: Colors.white,
+                                                ),
+                                                keyboardType:
+                                                    const TextInputType.numberWithOptions(
+                                                      decimal: true,
+                                                    ),
+                                                onChanged: (value) {
+                                                  final lng = double.tryParse(
+                                                    value,
+                                                  );
+                                                  if (lng != null &&
+                                                      lng >= -180 &&
+                                                      lng <= 180) {
+                                                    setState(() {
+                                                      _selectedLocation =
+                                                          LatLng(
+                                                            _selectedLocation
+                                                                .latitude,
+                                                            lng,
+                                                          );
+                                                      if (!_mapLoadError &&
+                                                          _mapController !=
+                                                              null) {
+                                                        _updateMarker(
+                                                          _selectedLocation,
+                                                        );
+                                                      }
+                                                    });
+                                                  }
+                                                },
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      _mapLoadError 
-                                          ? 'Enter latitude and longitude manually below'
-                                          : 'Click on the map or drag the marker to set the location',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.grey[600],
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    Container(
-                                      height: 300,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(color: Colors.grey[300]!),
-                                      ),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(12),
-                                        child: _mapLoadError
-                                            ? _buildMapFallback()
-                                            : _buildGoogleMap(),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: TextFormField(
-                                            controller: _latitudeController,
-                                            decoration: InputDecoration(
-                                              labelText: 'Latitude',
-                                              hintText: '0.0',
-                                              prefixIcon: const Icon(Icons.location_on),
-                                              border: OutlineInputBorder(
-                                                borderRadius: BorderRadius.circular(12),
-                                              ),
-                                              filled: true,
-                                              fillColor: Colors.white,
-                                            ),
-                                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                            onChanged: (value) {
-                                              final lat = double.tryParse(value);
-                                              if (lat != null && lat >= -90 && lat <= 90) {
-                                                setState(() {
-                                                  _selectedLocation = LatLng(lat, _selectedLocation.longitude);
-                                                  if (!_mapLoadError && _mapController != null) {
-                                                    _updateMarker(_selectedLocation);
-                                                  }
-                                                });
-                                              }
-                                            },
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: TextFormField(
-                                            controller: _longitudeController,
-                                            decoration: InputDecoration(
-                                              labelText: 'Longitude',
-                                              hintText: '0.0',
-                                              prefixIcon: const Icon(Icons.location_on),
-                                              border: OutlineInputBorder(
-                                                borderRadius: BorderRadius.circular(12),
-                                              ),
-                                              filled: true,
-                                              fillColor: Colors.white,
-                                            ),
-                                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                            onChanged: (value) {
-                                              final lng = double.tryParse(value);
-                                              if (lng != null && lng >= -180 && lng <= 180) {
-                                                setState(() {
-                                                  _selectedLocation = LatLng(_selectedLocation.latitude, lng);
-                                                  if (!_mapLoadError && _mapController != null) {
-                                                    _updateMarker(_selectedLocation);
-                                                  }
-                                                });
-                                              }
-                                            },
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              )
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 1100.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 1100.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 1100.ms,
+                                  ),
                               const SizedBox(height: 20),
                               // Status Toggle
                               Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: Colors.grey[50],
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(
-                                    color: Colors.grey[300]!,
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color: (_status == 'active' 
-                                            ? Colors.green 
-                                            : Colors.red).withValues(alpha: 0.1),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Icon(
-                                        _status == 'active' 
-                                            ? Icons.check_circle 
-                                            : Icons.cancel,
-                                        color: _status == 'active' 
-                                            ? Colors.green 
-                                            : Colors.red,
-                                        size: 24,
+                                    padding: const EdgeInsets.all(16),
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[50],
+                                      borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(
+                                        color: Colors.grey[300]!,
+                                        width: 1,
                                       ),
                                     ),
-                                    const SizedBox(width: 16),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'Status',
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.grey[600],
-                                              fontWeight: FontWeight.w500,
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(8),
+                                          decoration: BoxDecoration(
+                                            color:
+                                                (_status == 'active'
+                                                        ? Colors.green
+                                                        : Colors.red)
+                                                    .withValues(alpha: 0.1),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
                                             ),
                                           ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            _status == 'active' ? 'Active' : 'Inactive',
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                              color: _status == 'active' 
-                                                  ? Colors.green 
-                                                  : Colors.red,
-                                            ),
+                                          child: Icon(
+                                            _status == 'active'
+                                                ? Icons.check_circle
+                                                : Icons.cancel,
+                                            color: _status == 'active'
+                                                ? Colors.green
+                                                : Colors.red,
+                                            size: 24,
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                        const SizedBox(width: 16),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                'Status',
+                                                style: TextStyle(
+                                                  fontSize: 14,
+                                                  color: Colors.grey[600],
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                _status == 'active'
+                                                    ? 'Active'
+                                                    : 'Inactive',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: _status == 'active'
+                                                      ? Colors.green
+                                                      : Colors.red,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Switch(
+                                          value: _status == 'active',
+                                          onChanged: (value) {
+                                            setState(() {
+                                              _status = value
+                                                  ? 'active'
+                                                  : 'inactive';
+                                            });
+                                          },
+                                          activeColor: Colors.green,
+                                          inactiveThumbColor: Colors.red,
+                                          inactiveTrackColor: Colors.red
+                                              .withValues(alpha: 0.3),
+                                        ),
+                                      ],
                                     ),
-                                    Switch(
-                                      value: _status == 'active',
-                                      onChanged: (value) {
-                                        setState(() {
-                                          _status = value ? 'active' : 'inactive';
-                                        });
-                                      },
-                                      activeColor: Colors.green,
-                                      inactiveThumbColor: Colors.red,
-                                      inactiveTrackColor: Colors.red.withValues(alpha: 0.3),
-                                    ),
-                                  ],
-                                ),
-                              )
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 1200.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 1200.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 1200.ms,
+                                  ),
                               const SizedBox(height: 32),
                               Row(
-                                children: [
-                                  Expanded(
-                                    child: ElevatedButton(
-                                      onPressed: (_isLoading || _isUploadingImage) ? null : _saveAttraction,
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: AppTheme.accentYellow,
-                                        foregroundColor: Colors.white,
-                                        padding: const EdgeInsets.symmetric(vertical: 18),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(16),
-                                        ),
-                                        elevation: 2,
-                                      ),
-                                      child: _isLoading || _isUploadingImage
-                                          ? const SizedBox(
-                                              height: 24,
-                                              width: 24,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2.5,
-                                                color: Colors.white,
-                                              ),
-                                            )
-                                          : Row(
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              children: [
-                                                Icon(_isEditing ? Icons.update : Icons.add),
-                                                const SizedBox(width: 8),
-                                                Text(
-                                                  _isEditing ? 'Update Attraction' : 'Add Attraction',
-                                                  style: const TextStyle(
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ],
+                                    children: [
+                                      Expanded(
+                                        child: ElevatedButton(
+                                          onPressed:
+                                              (_isLoading || _isUploadingImage)
+                                              ? null
+                                              : _saveAttraction,
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                AppTheme.accentYellow,
+                                            foregroundColor: Colors.white,
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 18,
                                             ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  OutlinedButton(
-                                    onPressed: (_isLoading || _isUploadingImage) ? null : _resetForm,
-                                    style: OutlinedButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 24),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(16),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(16),
+                                            ),
+                                            elevation: 2,
+                                          ),
+                                          child: _isLoading || _isUploadingImage
+                                              ? const SizedBox(
+                                                  height: 24,
+                                                  width: 24,
+                                                  child:
+                                                      CircularProgressIndicator(
+                                                        strokeWidth: 2.5,
+                                                        color: Colors.white,
+                                                      ),
+                                                )
+                                              : Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Icon(
+                                                      _isEditing
+                                                          ? Icons.update
+                                                          : Icons.add,
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      _isEditing
+                                                          ? 'Update Attraction'
+                                                          : 'Add Attraction',
+                                                      style: const TextStyle(
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                        ),
                                       ),
-                                    ),
-                                    child: const Text('Cancel'),
-                                  ),
-                                ],
-                              )
+                                      const SizedBox(width: 12),
+                                      OutlinedButton(
+                                        onPressed:
+                                            (_isLoading || _isUploadingImage)
+                                            ? null
+                                            : _resetForm,
+                                        style: OutlinedButton.styleFrom(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 18,
+                                            horizontal: 24,
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              16,
+                                            ),
+                                          ),
+                                        ),
+                                        child: const Text('Cancel'),
+                                      ),
+                                    ],
+                                  )
                                   .animate()
                                   .fadeIn(duration: 600.ms, delay: 1300.ms)
-                                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 1300.ms),
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    duration: 600.ms,
+                                    delay: 1300.ms,
+                                  ),
                             ],
                           ),
                         ),
                       ),
                     ),
-                  )
-                      .animate()
-                      .fadeIn(duration: 500.ms)
-                      .slideY(begin: 0.3, end: 0, duration: 600.ms),
+                  ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.3, end: 0, duration: 600.ms),
 
                 // Attractions List - Table View
                 if (!_isAdding)
@@ -1262,49 +1516,65 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.all(32),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(alpha: 0.05),
-                                        blurRadius: 20,
+                                      padding: const EdgeInsets.all(32),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(
+                                              alpha: 0.05,
+                                            ),
+                                            blurRadius: 20,
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
-                                  child: Icon(
-                                    Icons.place_outlined,
-                                    size: 80,
-                                    color: Colors.grey[400],
-                                  ),
-                                )
+                                      child: Icon(
+                                        Icons.place_outlined,
+                                        size: 80,
+                                        color: Colors.grey[400],
+                                      ),
+                                    )
                                     .animate()
                                     .fadeIn(duration: 600.ms)
-                                    .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1), duration: 800.ms),
+                                    .scale(
+                                      begin: const Offset(0.8, 0.8),
+                                      end: const Offset(1, 1),
+                                      duration: 800.ms,
+                                    ),
                                 const SizedBox(height: 24),
                                 Text(
-                                  'No attractions yet',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.grey[700],
-                                  ),
-                                )
+                                      'No attractions yet',
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.grey[700],
+                                      ),
+                                    )
                                     .animate()
                                     .fadeIn(duration: 600.ms, delay: 200.ms)
-                                    .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 200.ms),
+                                    .slideY(
+                                      begin: 0.2,
+                                      end: 0,
+                                      duration: 600.ms,
+                                      delay: 200.ms,
+                                    ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  'Add your first attraction to get started',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.grey[600],
-                                  ),
-                                )
+                                      'Add your first attraction to get started',
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: Colors.grey[600],
+                                      ),
+                                    )
                                     .animate()
                                     .fadeIn(duration: 600.ms, delay: 400.ms)
-                                    .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 400.ms),
+                                    .slideY(
+                                      begin: 0.2,
+                                      end: 0,
+                                      duration: 600.ms,
+                                      delay: 400.ms,
+                                    ),
                               ],
                             ),
                           )
@@ -1314,19 +1584,24 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
             ),
       floatingActionButton: !_isAdding
           ? FloatingActionButton.extended(
-              onPressed: () {
-                setState(() {
-                  _isAdding = true;
-                  _isEditing = false;
-                });
-              },
-              backgroundColor: AppTheme.accentYellow,
-              icon: const Icon(Icons.add),
-              label: const Text('Add Attraction'),
-            )
-              .animate()
-              .fadeIn(duration: 600.ms, delay: 300.ms)
-              .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1), duration: 700.ms, delay: 300.ms)
+                  onPressed: () {
+                    setState(() {
+                      _isAdding = true;
+                      _isEditing = false;
+                    });
+                  },
+                  backgroundColor: AppTheme.accentYellow,
+                  icon: const Icon(Icons.add),
+                  label: const Text('Add Attraction'),
+                )
+                .animate()
+                .fadeIn(duration: 600.ms, delay: 300.ms)
+                .scale(
+                  begin: const Offset(0.8, 0.8),
+                  end: const Offset(1, 1),
+                  duration: 700.ms,
+                  delay: 300.ms,
+                )
           : null,
       bottomNavigationBar: const AdminBottomAppBar(
         currentRoute: AppRoutes.adminAttractionManagement,
@@ -1337,7 +1612,7 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
   Widget _buildAttractionsTable(double screenWidth) {
     final isMobile = _isMobile(screenWidth);
     final isTablet = _isTablet(screenWidth);
-    
+
     if (isMobile) {
       // Mobile: Card view
       return ListView.builder(
@@ -1396,14 +1671,44 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
                                 constraints: BoxConstraints(minWidth: minWidth),
                                 child: Row(
                                   children: [
-                                    _buildTableHeader('Image', isTablet ? 70 : 80, isTablet, headerConstraints.maxWidth),
-                                    _buildTableHeader('Name', isTablet ? 120 : 150, isTablet, headerConstraints.maxWidth),
-                                    _buildTableHeader('Category', isTablet ? 100 : 120, isTablet, headerConstraints.maxWidth),
-                                    Expanded(
-                                      child: _buildTableHeader('Description', null, isTablet, headerConstraints.maxWidth),
+                                    _buildTableHeader(
+                                      'Image',
+                                      isTablet ? 70 : 80,
+                                      isTablet,
+                                      headerConstraints.maxWidth,
                                     ),
-                                    _buildTableHeader('Status', isTablet ? 90 : 100, isTablet, headerConstraints.maxWidth),
-                                    _buildTableHeader('Actions', isTablet ? 130 : 150, isTablet, headerConstraints.maxWidth),
+                                    _buildTableHeader(
+                                      'Name',
+                                      isTablet ? 120 : 150,
+                                      isTablet,
+                                      headerConstraints.maxWidth,
+                                    ),
+                                    _buildTableHeader(
+                                      'Category',
+                                      isTablet ? 100 : 120,
+                                      isTablet,
+                                      headerConstraints.maxWidth,
+                                    ),
+                                    Expanded(
+                                      child: _buildTableHeader(
+                                        'Description',
+                                        null,
+                                        isTablet,
+                                        headerConstraints.maxWidth,
+                                      ),
+                                    ),
+                                    _buildTableHeader(
+                                      'Status',
+                                      isTablet ? 90 : 100,
+                                      isTablet,
+                                      headerConstraints.maxWidth,
+                                    ),
+                                    _buildTableHeader(
+                                      'Actions',
+                                      isTablet ? 130 : 150,
+                                      isTablet,
+                                      headerConstraints.maxWidth,
+                                    ),
                                   ],
                                 ),
                               );
@@ -1427,7 +1732,12 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
     }
   }
 
-  Widget _buildTableHeader(String title, double? width, bool isTablet, double availableWidth) {
+  Widget _buildTableHeader(
+    String title,
+    double? width,
+    bool isTablet,
+    double availableWidth,
+  ) {
     Widget headerWidget = Text(
       title,
       style: TextStyle(
@@ -1439,12 +1749,9 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     );
-    
+
     if (width != null) {
-      return SizedBox(
-        width: width,
-        child: headerWidget,
-      );
+      return SizedBox(width: width, child: headerWidget);
     } else {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -1453,198 +1760,250 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
     }
   }
 
-  Widget _buildTableRow(Map<String, dynamic> attraction, int index, bool isTablet) {
+  Widget _buildTableRow(
+    Map<String, dynamic> attraction,
+    int index,
+    bool isTablet,
+  ) {
     final status = attraction['status'] ?? 'active';
     final isActive = status == 'active';
     final category = attraction['category'] ?? 'Unknown';
-    
+
     return Container(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: Colors.grey[200]!,
-            width: 1,
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: Colors.grey[200]!, width: 1),
+            ),
           ),
-        ),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => _editAttraction(attraction),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final minWidth = isTablet ? 800.0 : 1000.0;
-              return ConstrainedBox(
-                constraints: BoxConstraints(minWidth: minWidth),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isTablet ? 12.0 : 16.0,
-                    vertical: 12.0,
-                  ),
-                  child: Row(
-                    children: [
-                    // Image
-                    SizedBox(
-                      width: isTablet ? 70 : 80,
-                      child: Container(
-                        width: isTablet ? 50 : 60,
-                        height: isTablet ? 50 : 60,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          gradient: isActive
-                              ? LinearGradient(
-                                  colors: [AppTheme.accentYellow, AppTheme.accentYellow.withValues(alpha: 0.7)],
-                                )
-                              : null,
-                          color: isActive ? null : Colors.grey[300],
-                          image: attraction['imageUrl'] != null && attraction['imageUrl'].toString().isNotEmpty
-                              ? DecorationImage(
-                                  image: NetworkImage(attraction['imageUrl']),
-                                  fit: BoxFit.cover,
-                                )
-                              : null,
-                        ),
-                        child: attraction['imageUrl'] == null || attraction['imageUrl'].toString().isEmpty
-                            ? Icon(Icons.place, color: Colors.white, size: isTablet ? 24 : 28)
-                            : null,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: () => _editAttraction(attraction),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final minWidth = isTablet ? 800.0 : 1000.0;
+                  return ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: minWidth),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isTablet ? 12.0 : 16.0,
+                        vertical: 12.0,
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Name
-                    SizedBox(
-                      width: isTablet ? 120 : 150,
-                      child: Text(
-                        attraction['name'] ?? 'Unknown',
-                        style: TextStyle(
-                          fontSize: isTablet ? 13 : 15,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black87,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Category
-                    SizedBox(
-                      width: isTablet ? 100 : 120,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppTheme.primaryBlue.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          category,
-                          style: TextStyle(
-                            color: AppTheme.primaryBlue,
-                            fontSize: isTablet ? 11 : 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Description
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                        child: Text(
-                          attraction['description'] ?? '',
-                          style: TextStyle(
-                            fontSize: isTablet ? 12 : 13,
-                            color: Colors.grey[600],
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Status
-                    SizedBox(
-                      width: isTablet ? 90 : 100,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                        decoration: BoxDecoration(
-                          gradient: isActive
-                              ? LinearGradient(colors: [Colors.green.shade400, Colors.green.shade600])
-                              : LinearGradient(colors: [Colors.red.shade400, Colors.red.shade600]),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              isActive ? Icons.check_circle : Icons.cancel,
-                              color: Colors.white,
-                              size: 12,
+                      child: Row(
+                        children: [
+                          // Image
+                          SizedBox(
+                            width: isTablet ? 70 : 80,
+                            child: Container(
+                              width: isTablet ? 50 : 60,
+                              height: isTablet ? 50 : 60,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                gradient: isActive
+                                    ? LinearGradient(
+                                        colors: [
+                                          AppTheme.accentYellow,
+                                          AppTheme.accentYellow.withValues(
+                                            alpha: 0.7,
+                                          ),
+                                        ],
+                                      )
+                                    : null,
+                                color: isActive ? null : Colors.grey[300],
+                                image:
+                                    attraction['imageUrl'] != null &&
+                                        attraction['imageUrl']
+                                            .toString()
+                                            .isNotEmpty
+                                    ? DecorationImage(
+                                        image: NetworkImage(
+                                          attraction['imageUrl'],
+                                        ),
+                                        fit: BoxFit.cover,
+                                      )
+                                    : null,
+                              ),
+                              child:
+                                  attraction['imageUrl'] == null ||
+                                      attraction['imageUrl'].toString().isEmpty
+                                  ? Icon(
+                                      Icons.place,
+                                      color: Colors.white,
+                                      size: isTablet ? 24 : 28,
+                                    )
+                                  : null,
                             ),
-                            const SizedBox(width: 4),
-                            Flexible(
+                          ),
+                          const SizedBox(width: 8),
+                          // Name
+                          SizedBox(
+                            width: isTablet ? 120 : 150,
+                            child: Text(
+                              attraction['name'] ?? 'Unknown',
+                              style: TextStyle(
+                                fontSize: isTablet ? 13 : 15,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.black87,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          // Category
+                          SizedBox(
+                            width: isTablet ? 100 : 120,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppTheme.primaryBlue.withValues(
+                                  alpha: 0.1,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
                               child: Text(
-                                isActive ? 'Active' : 'Inactive',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 11,
+                                category,
+                                style: TextStyle(
+                                  color: AppTheme.primaryBlue,
+                                  fontSize: isTablet ? 11 : 12,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Actions
-                    SizedBox(
-                      width: isTablet ? 100 : 130,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: AppTheme.primaryBlue.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: IconButton(
-                              padding: EdgeInsets.all(isTablet ? 6 : 8),
-                              constraints: const BoxConstraints(),
-                              icon: Icon(Icons.edit_rounded, color: AppTheme.primaryBlue, size: isTablet ? 18 : 20),
-                              onPressed: () => _editAttraction(attraction),
-                              tooltip: 'Edit',
+                          ),
+                          const SizedBox(width: 8),
+                          // Description
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4.0,
+                              ),
+                              child: Text(
+                                attraction['description'] ?? '',
+                                style: TextStyle(
+                                  fontSize: isTablet ? 12 : 13,
+                                  color: Colors.grey[600],
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
-                          const SizedBox(width: 4),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.red.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(10),
+                          const SizedBox(width: 8),
+                          // Status
+                          SizedBox(
+                            width: isTablet ? 90 : 100,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                gradient: isActive
+                                    ? LinearGradient(
+                                        colors: [
+                                          Colors.green.shade400,
+                                          Colors.green.shade600,
+                                        ],
+                                      )
+                                    : LinearGradient(
+                                        colors: [
+                                          Colors.red.shade400,
+                                          Colors.red.shade600,
+                                        ],
+                                      ),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    isActive
+                                        ? Icons.check_circle
+                                        : Icons.cancel,
+                                    color: Colors.white,
+                                    size: 12,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Flexible(
+                                    child: Text(
+                                      isActive ? 'Active' : 'Inactive',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                            child: IconButton(
-                              padding: EdgeInsets.all(isTablet ? 6 : 8),
-                              constraints: const BoxConstraints(),
-                              icon: Icon(Icons.delete_rounded, color: Colors.red, size: isTablet ? 18 : 20),
-                              onPressed: () => _deleteAttraction(attraction['id']),
-                              tooltip: 'Delete',
+                          ),
+                          const SizedBox(width: 8),
+                          // Actions
+                          SizedBox(
+                            width: isTablet ? 100 : 130,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.primaryBlue.withValues(
+                                      alpha: 0.1,
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: IconButton(
+                                    padding: EdgeInsets.all(isTablet ? 6 : 8),
+                                    constraints: const BoxConstraints(),
+                                    icon: Icon(
+                                      Icons.edit_rounded,
+                                      color: AppTheme.primaryBlue,
+                                      size: isTablet ? 18 : 20,
+                                    ),
+                                    onPressed: () =>
+                                        _editAttraction(attraction),
+                                    tooltip: 'Edit',
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: Colors.red.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: IconButton(
+                                    padding: EdgeInsets.all(isTablet ? 6 : 8),
+                                    constraints: const BoxConstraints(),
+                                    icon: Icon(
+                                      Icons.delete_rounded,
+                                      color: Colors.red,
+                                      size: isTablet ? 18 : 20,
+                                    ),
+                                    onPressed: () =>
+                                        _deleteAttraction(attraction['id']),
+                                    tooltip: 'Delete',
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
-            );
-            },
+            ),
           ),
-        ),
-      ),
-    )
+        )
         .animate()
         .fadeIn(duration: 400.ms, delay: (index * 50).ms)
         .slideX(begin: -0.1, end: 0, duration: 500.ms, delay: (index * 50).ms);
@@ -1654,181 +2013,222 @@ class _AdminAttractionManagementScreenState extends State<AdminAttractionManagem
     final status = attraction['status'] ?? 'active';
     final isActive = status == 'active';
     final category = attraction['category'] ?? 'Unknown';
-    
+
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 15,
-            offset: const Offset(0, 5),
-            spreadRadius: 0,
+          margin: const EdgeInsets.only(bottom: 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.08),
+                blurRadius: 15,
+                offset: const Offset(0, 5),
+                spreadRadius: 0,
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => _editAttraction(attraction),
-          borderRadius: BorderRadius.circular(20),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Image/Avatar
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    gradient: isActive
-                        ? LinearGradient(
-                            colors: [AppTheme.accentYellow, AppTheme.accentYellow.withValues(alpha: 0.7)],
-                          )
-                        : null,
-                    color: isActive ? null : Colors.grey[300],
-                    image: attraction['imageUrl'] != null && attraction['imageUrl'].toString().isNotEmpty
-                        ? DecorationImage(
-                            image: NetworkImage(attraction['imageUrl']),
-                            fit: BoxFit.cover,
-                          )
-                        : null,
-                  ),
-                  child: attraction['imageUrl'] == null || attraction['imageUrl'].toString().isEmpty
-                      ? Icon(Icons.place, color: Colors.white, size: 28)
-                      : null,
-                ),
-                const SizedBox(width: 12),
-                
-                // Content
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: () => _editAttraction(attraction),
+              borderRadius: BorderRadius.circular(20),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Image/Avatar
+                    Container(
+                      width: 60,
+                      height: 60,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        gradient: isActive
+                            ? LinearGradient(
+                                colors: [
+                                  AppTheme.accentYellow,
+                                  AppTheme.accentYellow.withValues(alpha: 0.7),
+                                ],
+                              )
+                            : null,
+                        color: isActive ? null : Colors.grey[300],
+                        image:
+                            attraction['imageUrl'] != null &&
+                                attraction['imageUrl'].toString().isNotEmpty
+                            ? DecorationImage(
+                                image: NetworkImage(attraction['imageUrl']),
+                                fit: BoxFit.cover,
+                              )
+                            : null,
+                      ),
+                      child:
+                          attraction['imageUrl'] == null ||
+                              attraction['imageUrl'].toString().isEmpty
+                          ? Icon(Icons.place, color: Colors.white, size: 28)
+                          : null,
+                    ),
+                    const SizedBox(width: 12),
+
+                    // Content
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  attraction['name'] ?? 'Unknown',
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black87,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  gradient: isActive
+                                      ? LinearGradient(
+                                          colors: [
+                                            Colors.green.shade400,
+                                            Colors.green.shade600,
+                                          ],
+                                        )
+                                      : LinearGradient(
+                                          colors: [
+                                            Colors.red.shade400,
+                                            Colors.red.shade600,
+                                          ],
+                                        ),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      isActive
+                                          ? Icons.check_circle
+                                          : Icons.cancel,
+                                      color: Colors.white,
+                                      size: 12,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      isActive ? 'Active' : 'Inactive',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.primaryBlue.withValues(
+                                alpha: 0.1,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                             child: Text(
-                              attraction['name'] ?? 'Unknown',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
+                              category,
+                              style: TextStyle(
+                                color: AppTheme.primaryBlue,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              gradient: isActive
-                                  ? LinearGradient(colors: [Colors.green.shade400, Colors.green.shade600])
-                                  : LinearGradient(colors: [Colors.red.shade400, Colors.red.shade600]),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  isActive ? Icons.check_circle : Icons.cancel,
-                                  color: Colors.white,
-                                  size: 12,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  isActive ? 'Active' : 'Inactive',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
+                          const SizedBox(height: 6),
+                          Text(
+                            attraction['description'] ?? '',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.grey[600],
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: AppTheme.primaryBlue.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          category,
-                          style: TextStyle(
-                            color: AppTheme.primaryBlue,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        attraction['description'] ?? '',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                
-                const SizedBox(width: 8),
-                // Actions
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: AppTheme.primaryBlue.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: IconButton(
-                        padding: const EdgeInsets.all(8),
-                        constraints: const BoxConstraints(),
-                        icon: const Icon(Icons.edit_rounded, color: AppTheme.primaryBlue, size: 18),
-                        onPressed: () => _editAttraction(attraction),
-                        tooltip: 'Edit',
-                      ),
                     ),
-                    const SizedBox(height: 8),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.red.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: IconButton(
-                        padding: const EdgeInsets.all(8),
-                        constraints: const BoxConstraints(),
-                        icon: const Icon(Icons.delete_rounded, color: Colors.red, size: 18),
-                        onPressed: () => _deleteAttraction(attraction['id']),
-                        tooltip: 'Delete',
-                      ),
+
+                    const SizedBox(width: 8),
+                    // Actions
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            color: AppTheme.primaryBlue.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: IconButton(
+                            padding: const EdgeInsets.all(8),
+                            constraints: const BoxConstraints(),
+                            icon: const Icon(
+                              Icons.edit_rounded,
+                              color: AppTheme.primaryBlue,
+                              size: 18,
+                            ),
+                            onPressed: () => _editAttraction(attraction),
+                            tooltip: 'Edit',
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.red.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: IconButton(
+                            padding: const EdgeInsets.all(8),
+                            constraints: const BoxConstraints(),
+                            icon: const Icon(
+                              Icons.delete_rounded,
+                              color: Colors.red,
+                              size: 18,
+                            ),
+                            onPressed: () =>
+                                _deleteAttraction(attraction['id']),
+                            tooltip: 'Delete',
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
-    )
+        )
         .animate()
         .fadeIn(duration: 400.ms, delay: (index * 50).ms)
         .slideY(begin: 0.2, end: 0, duration: 500.ms, delay: (index * 50).ms)
-        .scale(begin: const Offset(0.95, 0.95), end: const Offset(1, 1), duration: 500.ms, delay: (index * 50).ms);
+        .scale(
+          begin: const Offset(0.95, 0.95),
+          end: const Offset(1, 1),
+          duration: 500.ms,
+          delay: (index * 50).ms,
+        );
   }
 }

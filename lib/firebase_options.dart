@@ -41,49 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCvPFnMBUr-VdMzCYqKQ_rcnzfMVcUwjcs',
-    appId: '1:851116198982:web:5d6d311123e28e2739ce47',
-    messagingSenderId: '851116198982',
-    projectId: 'city-guide-mobile-application',
-    authDomain: 'city-guide-mobile-application.firebaseapp.com',
-    storageBucket: 'city-guide-mobile-application.firebasestorage.app',
-    measurementId: 'G-95CFYFZPT4',
+    apiKey: 'AIzaSyCtEDIpVpTotnBb1eqD5o9n_c3MifxbqA4',
+    appId: '1:1045394977092:web:e6469d20910b298da9a711',
+    messagingSenderId: '1045394977092',
+    projectId: 'city-guide-mobile-applic-11f7b',
+    authDomain: 'city-guide-mobile-applic-11f7b.firebaseapp.com',
+    storageBucket: 'city-guide-mobile-applic-11f7b.firebasestorage.app',
+    measurementId: 'G-G3YYRT44ZN',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCes9ckiiLfCm8Bj8_8r-CbDLF7jbjdk6E',
-    appId: '1:851116198982:android:ba5a7fffa5751b0839ce47',
-    messagingSenderId: '851116198982',
-    projectId: 'city-guide-mobile-application',
-    storageBucket: 'city-guide-mobile-application.firebasestorage.app',
+    apiKey: 'AIzaSyAZlq4NG7AFOVvmXsMODZ_U26PSeYQV7B8',
+    appId: '1:1045394977092:android:72e90190b37724a5a9a711',
+    messagingSenderId: '1045394977092',
+    projectId: 'city-guide-mobile-applic-11f7b',
+    storageBucket: 'city-guide-mobile-applic-11f7b.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAO_zMbqDceTIQwAA9XD66MPNcZ2l_9-5M',
-    appId: '1:851116198982:ios:86f158b01eaf432739ce47',
-    messagingSenderId: '851116198982',
-    projectId: 'city-guide-mobile-application',
-    storageBucket: 'city-guide-mobile-application.firebasestorage.app',
+    apiKey: 'AIzaSyA5gyjnfymoJKS1-SBMSFtYGH2XI40lrQs',
+    appId: '1:1045394977092:ios:59663fcf2bc154faa9a711',
+    messagingSenderId: '1045394977092',
+    projectId: 'city-guide-mobile-applic-11f7b',
+    storageBucket: 'city-guide-mobile-applic-11f7b.firebasestorage.app',
     iosBundleId: 'com.cityguide.cityGuideApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAO_zMbqDceTIQwAA9XD66MPNcZ2l_9-5M',
-    appId: '1:851116198982:ios:86f158b01eaf432739ce47',
-    messagingSenderId: '851116198982',
-    projectId: 'city-guide-mobile-application',
-    storageBucket: 'city-guide-mobile-application.firebasestorage.app',
+    apiKey: 'AIzaSyA5gyjnfymoJKS1-SBMSFtYGH2XI40lrQs',
+    appId: '1:1045394977092:ios:59663fcf2bc154faa9a711',
+    messagingSenderId: '1045394977092',
+    projectId: 'city-guide-mobile-applic-11f7b',
+    storageBucket: 'city-guide-mobile-applic-11f7b.firebasestorage.app',
     iosBundleId: 'com.cityguide.cityGuideApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCvPFnMBUr-VdMzCYqKQ_rcnzfMVcUwjcs',
-    appId: '1:851116198982:web:f8d7e1c4a36c43a039ce47',
-    messagingSenderId: '851116198982',
-    projectId: 'city-guide-mobile-application',
-    authDomain: 'city-guide-mobile-application.firebaseapp.com',
-    storageBucket: 'city-guide-mobile-application.firebasestorage.app',
-    measurementId: 'G-CVV4393NMR',
+    apiKey: 'AIzaSyCtEDIpVpTotnBb1eqD5o9n_c3MifxbqA4',
+    appId: '1:1045394977092:web:6c305b2779f99645a9a711',
+    messagingSenderId: '1045394977092',
+    projectId: 'city-guide-mobile-applic-11f7b',
+    authDomain: 'city-guide-mobile-applic-11f7b.firebaseapp.com',
+    storageBucket: 'city-guide-mobile-applic-11f7b.firebasestorage.app',
+    measurementId: 'G-PD4TVWW8VC',
   );
 
 }
